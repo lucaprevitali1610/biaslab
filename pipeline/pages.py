@@ -190,7 +190,7 @@ def page(*, path, title, desc, h1, sub, body, crumbs, demo, modified):
     <a class="btn" href="{TG}" target="_blank" rel="noopener" data-umami-event="iscrizione-telegram" data-umami-event-sito="pagine-mercato">Iscriviti gratis <span class="arr">→</span></a>
   </div>
   <div class="sp-foot">
-    Dati aggiornati automaticamente ogni giorno da fonti pubbliche (CFTC, FRED, OCSE, BIS e dati di mercato). Prezzi indicativi.
+    Fonti dei dati: CFTC (Commitments of Traders), FRED® della Federal Reserve Bank of St. Louis, OCSE (licenza CC BY 4.0), BIS e altre fonti pubbliche, aggiornate ogni giorno. Prezzi indicativi, possono essere in ritardo. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.<br>
     Contenuto informativo, non costituisce consulenza finanziaria né sollecitazione all'investimento.<br>
     © PRV Journal · <a href="https://prvjournal.com/">prvjournal.com</a> · <a href="/privacy.html">Privacy e cookie</a> · <a href="/mercati/">Tutti i mercati</a>
   </div>
