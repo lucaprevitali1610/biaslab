@@ -648,6 +648,8 @@ function caption() {
     const head = `Bias forex della settimana (${D.week.label})`;
     const tries = [
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
+       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "📬 Ogni domenica: t.me/prvbias", "", "Non è un consiglio finanziario. #forex #COT"],
+      [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
        `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è un consiglio finanziario. #forex #COT"],
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")} · Deboli: ${low3.map((x) => x.c).join(", ")}`,
        `▲ ${L(D.bulls, 1)} · ▼ ${L(D.bears, 1)}`, "", "board.prvjournal.com #forex"],
@@ -668,6 +670,8 @@ function caption() {
       ``,
       `Macro, COT (CFTC) e stagionalità in un punteggio. Analisi completa e gratuita: board.prvjournal.com`,
       ``,
+      `Inoltralo a chi fa trading 👉 t.me/prvbias`,
+      ``,
       `_Contenuto informativo, non è un consiglio finanziario._`,
     ].join("\n");
   }
@@ -682,6 +686,7 @@ function caption() {
     ``,
     `Punteggio calcolato su dati macro, posizionamento COT (CFTC) e stagionalità.`,
     `Analisi completa e gratuita: link in bio 👉 board.prvjournal.com`,
+    `📬 Ricevilo ogni domenica su Telegram: t.me/prvbias`,
     ``,
     `⚠️ Contenuto informativo, non è un consiglio finanziario.`,
     ``,
@@ -689,7 +694,7 @@ function caption() {
   ].join("\n");
 }
 /* lunghezza come la conta X: ogni link vale 23 caratteri */
-function xLen(s) { return [...s.replace(/\b[\w.-]+\.(com|net|org|io)(\/\S*)?/g, "x".repeat(23))].length; }
+function xLen(s) { return [...s.replace(/\b[\w.-]+\.(com|net|org|io|me)(\/\S*)?/g, "x".repeat(23))].length; }
 function showCaption() {
   $("#cap").value = caption();
   const n = net === "x" ? xLen($("#cap").value) : [...$("#cap").value].length;

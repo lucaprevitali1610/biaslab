@@ -468,3 +468,13 @@ details summary::marker{color:var(--faint)}
 .lang-sw button{padding:4px 9px;border-radius:999px;font:600 11px/1.2 inherit;letter-spacing:.04em;color:var(--mute);background:none;border:0;cursor:pointer}
 .lang-sw button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
 @media (max-width:900px){.lang-sw{margin-left:auto}.theme-btn{margin-left:0}}
+
+/* ================================================= iscrizione Telegram */
+.hero{gap:16px;flex-wrap:wrap}
+.tg-cta{display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;transition:.15s;flex:none}
+.tg-cta:hover{border-color:var(--faint)}
+.tg-cta .tg-ic{font-size:20px}
+.tg-cta b{display:block;font-size:13.5px;font-weight:600}
+.tg-cta small{display:block;font-size:12px;color:var(--mute)}
+.tg-cta .arr{color:var(--mute);margin-left:4px}
+@media (max-width:900px){.tg-cta{width:100%}}

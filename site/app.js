@@ -253,7 +253,8 @@ function renderBoard() {
   const counts = { ccy: M.currencies.length, major: M.groups.major.length, cross: M.groups.cross.length, index: M.groups.index.length, commodity: M.groups.commodity.length };
   const setup = (x, kind) => `<div class="setup ${kind}" data-open="${x.id}"><div class="t"><span style="display:flex;align-items:center">${flags(x.base, x.quote)}${esc(x.name)}</span>${pill(x.bias)}</div><div class="big">${sgn(x.total)}<small>/ ${x.max}</small></div>${sparkW(x.spark, 40)}</div>`;
   $("#app").innerHTML = `
-  <div class="hero"><div><div class="eyebrow">Dove punta il mercato · ${fmtDate(B.as_of)}</div><h1>PRV Board</h1><div class="sub">${nb} coppie rialziste e ${ns} ribassiste su ${fx.length} · macro, COT e stagionalità in un punteggio</div></div></div>
+  <div class="hero"><div><div class="eyebrow">Dove punta il mercato · ${fmtDate(B.as_of)}</div><h1>PRV Board</h1><div class="sub">${nb} coppie rialziste e ${ns} ribassiste su ${fx.length} · macro, COT e stagionalità in un punteggio</div></div>
+    <a class="tg-cta" href="https://t.me/prvbias" target="_blank" rel="noopener" data-umami-event="iscrizione-telegram" data-umami-event-sito="board"><span class="tg-ic">📬</span><span><b>Il bias ogni domenica</b><small>Gratis su Telegram</small></span><span class="arr">→</span></a></div>
   <div class="grid g-hero">
     <div class="card"><div class="card-h"><h2>Forza delle valute</h2><span class="hint">macro + COT, da −10 a +10</span></div>
       <div>${ranks.map((r, i) => { const w = Math.min(50, Math.abs(r.v) / 10 * 50); return `<div class="str-row" data-open="${r.c}"><div class="c"><span class="rank">${i + 1}</span>${flag(r.c)}${r.c}</div><div class="str-bar"><span class="${r.v >= 0 ? "pos" : "neg"}" style="width:${w}%"></span></div><div class="v ${r.v > 0 ? "up" : r.v < 0 ? "dn" : ""}">${sgn(r.v)}</div><div class="muted" style="font-size:11.5px;text-align:right">COT ${r.cot ? sgn(r.cot.score) : "—"}</div></div>`; }).join("")}</div>

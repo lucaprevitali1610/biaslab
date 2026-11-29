@@ -104,7 +104,7 @@ const EN = {
   "Questo grafico è fornito da TradingView, un servizio esterno che può usare cookie propri. Lo carichiamo solo con il tuo consenso.": "This chart is provided by TradingView, an external service that may use its own cookies. We only load it with your consent.",
   "Carica il grafico": "Load the chart",
   "Il grafico TradingView si carica sul sito pubblicato. Se non compare, controlla la connessione o un eventuale blocco pubblicità.": "The TradingView chart loads on the published site. If it doesn't appear, check your connection or any ad blocker.",
-  "Lingua": "Language", "1A": "1Y", "2A": "2Y", "5A": "5Y",
+  "Lingua": "Language", "Il bias ogni domenica": "The bias every Sunday", "Gratis su Telegram": "Free on Telegram (in Italian)", "1A": "1Y", "2A": "2Y", "5A": "5Y",
 };
 const MON_IT = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
