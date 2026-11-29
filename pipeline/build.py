@@ -48,6 +48,11 @@ def main():
     board = compute.build(prices, cot, macro, args.out, demo=args.demo, errors=errors, calendar=calendar)
     n = len(board["instruments"])
     logging.info("scritti %d strumenti in %s", n, args.out)
+    try:                                   # pagine statiche indicizzabili (mercati, valute, indice) e sitemap
+        import pages
+        pages.build(Path(args.out).parent)
+    except Exception:                      # un errore qui non deve bloccare la pubblicazione del Board
+        logging.exception("pagine indicizzabili non generate")
 
 
 if __name__ == "__main__":

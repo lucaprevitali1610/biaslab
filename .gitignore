@@ -1,0 +1,4 @@
+# pagine generate dalla pipeline a ogni pubblicazione
+site/mercati/
+site/valute/
+pipeline/__pycache__/
