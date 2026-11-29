@@ -648,11 +648,11 @@ function caption() {
     const head = `Bias forex della settimana (${D.week.label})`;
     const tries = [
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
-       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "📬 Ogni domenica: t.me/prvbias", "", "Non è un consiglio finanziario. #forex #COT"],
+       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "📬 Ogni domenica: t.me/prvbias", "", "Non è consulenza, potrei avere posizioni. #forex"],
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
-       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è un consiglio finanziario. #forex #COT"],
+       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è consulenza, potrei avere posizioni. #forex"],
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")} · Deboli: ${low3.map((x) => x.c).join(", ")}`,
-       `▲ ${L(D.bulls, 1)} · ▼ ${L(D.bears, 1)}`, "", "board.prvjournal.com #forex"],
+       `▲ ${L(D.bulls, 1)} · ▼ ${L(D.bears, 1)}`, "", "board.prvjournal.com #forex", "Non è consulenza, potrei avere posizioni."],
     ];
     for (const t of tries) { const s = t.join("\n"); if (xLen(s) <= 280) return s; }
     return tries[1].join("\n");
@@ -672,7 +672,7 @@ function caption() {
       ``,
       `Inoltralo a chi fa trading 👉 t.me/prvbias`,
       ``,
-      `_Contenuto informativo, non è un consiglio finanziario._`,
+      `_Contenuto informativo, non è un consiglio finanziario. Potrei avere posizioni sugli strumenti citati._`,
     ].join("\n");
   }
   return [
@@ -688,7 +688,7 @@ function caption() {
     `Analisi completa e gratuita: link in bio 👉 board.prvjournal.com`,
     `📬 Ricevilo ogni domenica su Telegram: t.me/prvbias`,
     ``,
-    `⚠️ Contenuto informativo, non è un consiglio finanziario.`,
+    `⚠️ Contenuto informativo, non è un consiglio finanziario. Potrei avere posizioni sugli strumenti citati.`,
     ``,
     `#forex #trading #cotreport #macro #stagionalità #bias #prvboard #prvtradingclub`,
   ].join("\n");
