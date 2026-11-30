@@ -260,7 +260,7 @@ Il **funnel** di PRV: contenuto social o Google → sito (Board/Tracking) → **
 ### 7.2 Instagram
 - **Formati:** carosello del bias (domenica), reel "Domanda" e Academy, storie.
 - **Frequenza:** 4 post a settimana (§9) + storie 3–5 giorni su 7.
-- **Orari:** martedì e giovedì 19:00–21:00; sabato 10:00–13:00; domenica 18:00–21:00.
+- **Orari:** lunedì e mercoledì 19:00–21:00; venerdì 12:30–14:00; domenica 18:00–21:00.
 - **Cosa spinge:** salvataggi e condivisioni più dei like. Chiudi con "💾 Salvalo" o "Mandalo a chi fa trading".
 - **Musica:** solo dalla libreria di Instagram, dall'app sul telefono (da computer non si può aggiungere).
 - **Copertine:** "Modifica copertina → Aggiungi dal rullino" con l'immagine del generatore.
@@ -287,7 +287,7 @@ Il **funnel** di PRV: contenuto social o Google → sito (Board/Tracking) → **
 - **Dopo il post:** rispondi a ogni commento entro un'ora, nelle prime 24 ore.
 
 ### 7.6 X
-- **Contenuto:** il bias della domenica (testo dal generatore, ≤ 280 caratteri) e i thread della PRV Academy (giovedì).
+- **Contenuto:** il bias della domenica (testo dal generatore, ≤ 280 caratteri) e i thread della PRV Academy (mercoledì).
 - Thread pronti: `esempi/thread-x-lezioni.md` (COT, stagionalità, XIRR, drawdown).
 
 ### 7.7 YouTube Shorts (fase 2)
@@ -317,9 +317,9 @@ Brevo o MailerLite (europei, piano gratuito). Modulo "Ricevi il bias ogni domeni
 - [ ] Storie: riproposta del post + sondaggio "Sei d'accordo?"
 - [ ] Rispondi ai commenti nella prima ora
 
-### 8.2 La Domanda (martedì e giovedì)
+### 8.2 La Domanda (lunedì e mercoledì)
 - **Formato:** video 10–15 s: domanda nel primo fotogramma → risposta in 3 schermate → "Seguimi per la parte 2".
-- **Parte 1 martedì, parte 2 giovedì:** la parte 2 cita la parte 1 nella prima schermata. Se una settimana non c'è tempo per la parte 2, cambia la chiusura in "Seguimi per altre domande così".
+- **Parte 1 lunedì, parte 2 mercoledì:** la parte 2 cita la parte 1 nella prima schermata. Se una settimana non c'è tempo per la parte 2, cambia la chiusura in "Seguimi per altre domande così".
 - **Copertina:** "PRV · LA DOMANDA · N° XX", titolo breve con una parola in oro.
 - **Generatore:** `domanda.html` (4 copioni pronti + vuoto).
 - **Regola del gancio:** un dolore concreto o un numero sorprendente nella domanda. Mai domande generiche ("Cos'è il trading?").
@@ -327,10 +327,10 @@ Brevo o MailerLite (europei, piano gratuito). Modulo "Ricevi il bias ogni domeni
 ### 8.3 PRV Academy (lezioni)
 - **Formato:** video 20–35 s (gancio, il problema, 3 punti, in sintesi, chiusura) + carosello opzionale + thread X.
 - **Generatore:** `edu.html` (COT, stagionalità, XIRR, drawdown pronti).
-- **Frequenza:** 2 al mese, al posto di una "Domanda" del giovedì.
+- **Frequenza:** 2 al mese, al posto di una "Domanda" del mercoledì.
 - **Backlog lezioni:** vedi §10.2.
 
-### 8.4 Il sabato: contenuti leggeri
+### 8.4 Il venerdì: contenuti leggeri
 - Video d'atmosfera ("La caduta", con gancio dal primo secondo), meme, "Domanda" più semplice, dietro le quinte (come funziona il Board, una funzione nuova).
 - Obiettivo: condivisioni e simpatia, non spiegazioni tecniche.
 
@@ -344,18 +344,18 @@ Ogni guida del Tracking diventa: 1 carosello (es. "Anna e Bruno: stesso ETF, ris
 ### 9.1 Settimana tipo
 | Giorno | Instagram | TikTok | X | Telegram | Orario |
 |---|---|---|---|---|---|
-| **Martedì** | Reel "Domanda" parte 1 | Stesso video | — | — | 19:00–21:00 |
-| **Giovedì** | Reel "Domanda" parte 2 o lezione Academy | Stesso video | Thread Academy (se lezione) | — | 19:00–21:00 |
-| **Sabato** | Contenuto leggero | Stesso video | — | — | 10:00–13:00 |
+| **Lunedì** | Reel "Domanda" parte 1 | Stesso video | — | — | 19:00–21:00 |
+| **Mercoledì** | Reel "Domanda" parte 2 o lezione Academy | Stesso video | Thread Academy (se lezione) | — | 19:00–21:00 |
+| **Venerdì** | Contenuto leggero | Stesso video | — | — | 12:30–14:00 |
 | **Domenica** | **Bias**: carosello + reel | Reel bias | Post bias | **Bias** | 18:00–21:00 |
-| Facoltativo | — | 1 "Domanda" in più (lun o mer) | — | — | 19:00–21:00 |
+| Facoltativo | — | 1 "Domanda" in più (mar o gio) | — | — | 19:00–21:00 |
 
 Pubblica Instagram e TikTok a qualche ora di distanza, così rispondi ai commenti di uno alla volta.
 
 ### 9.2 Routine operativa
-- **Domenica sera o lunedì (45 min):** prepara e programma i video di martedì e giovedì.
+- **Sabato (1 ora):** genera il bias con i dati aggiornati (dopo il COT del venerdì sera) e programmalo per domenica; prepara e programma i video di lunedì e mercoledì.
 - **Ogni giorno (15–20 min):** rispondi ai commenti; su TikTok usa l'account in modo normale (segui, guarda, commenta nel tuo settore).
-- **Sabato mattina (45 min):** pubblica il contenuto del sabato; genera il bias con i dati aggiornati e programmalo per domenica.
+- **Giovedì (30 min):** prepara e programma il contenuto leggero del venerdì.
 - **Domenica (15 min):** controlla il bias prima che esca, poi revisione settimanale (§14).
 
 ### 9.3 Programmazione
@@ -639,6 +639,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 27/11/2026 | Board, Tracking e privacy in italiano e inglese | Pubblico internazionale da Reddit |
 | 28/11/2026 | Il bias si pubblica la **domenica** 18–21, non più il lunedì | I trader preparano la settimana nel weekend; dati già completi |
 | 28/11/2026 | Calendario: martedì, giovedì, sabato, domenica | Sostenibile con il tempo disponibile |
+| 30/11/2026 | **Nuovo calendario: lunedì, mercoledì, venerdì, domenica** (venerdì 12:30–14:00) | Scelta di Luca; il venerdì a pranzo coincide con un picco di traffico su Umami; la parte 1 della Domanda il giorno dopo il bias tiene alta l'attenzione a inizio settimana |
 | 28/11/2026 | Nuovo formato "La Domanda" + copertina di serie | Il video "90%" (727 visual.) è il miglior risultato |
 | 28/11/2026 | Stile avorio come variante (1 post ogni 3–4) | Spezzare la griglia, test A/B |
 | 28/11/2026 | Video con traccia audio silenziosa | Distribuzione TikTok ferma; file uguali a quelli del telefono |
