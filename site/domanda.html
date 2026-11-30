@@ -45,7 +45,8 @@
         <label class="fld"><span>2 · Risposta, schermata 1</span><textarea id="f_r1"></textarea></label>
         <label class="fld"><span>3 · Risposta, schermata 2</span><textarea id="f_r2"></textarea></label>
         <label class="fld"><span>4 · Risposta, schermata 3 (facoltativa)</span><textarea id="f_r3"></textarea></label>
-        <label class="fld"><span>5 · Anticipo della parte 2 (sotto "Seguimi per la parte 2")</span><input id="f_teaser"></label>
+        <label class="fld"><span>5 · Chiusura (grande) <em>*parola* = oro</em></span><input id="f_end"></label>
+        <label class="fld"><span>6 · Sotto la chiusura (es. anticipo della parte 2)</span><input id="f_teaser"></label>
         <p class="note" id="dur"></p>
       </div>
       <div class="card" style="margin-bottom:14px">
@@ -127,6 +128,13 @@ const PRESETS = [
     r3: "Il numero giusto è l'*XIRR*: il rendimento annuo dei soldi che hai messo davvero.",
     teaser: "Nella parte 2: come calcolarlo gratis",
     cq: "Sai qual è il tuo rendimento annuo reale? 👇", tags: "#pac #etf #investimenti #finanzapersonale #prvtradingclub" },
+  { name: "Il tuo +40% è vero? · Parte 2", num: 3, ct: "Il rendimento *reale*: come si calcola",
+    q1: "Parte 2: come calcolare il *rendimento reale* del tuo PAC. Gratis.",
+    r1: "Ti serve un numero solo: l'*XIRR*. Conta quanto e quando hai versato.",
+    r2: "Su Excel: date e importi in due colonne, versamenti in negativo. Poi la funzione *TIR.X*.",
+    r3: "Oppure inserisci le operazioni in un *tracker gratuito* e lo calcola da solo.",
+    end: "Seguimi per *altre domande*", teaser: "La guida completa: link in bio",
+    cq: "Hai mai calcolato il tuo XIRR? Scrivi il numero 👇", tags: "#pac #etf #investimenti #finanzapersonale #prvtradingclub" },
   { name: "Settembre mese nero?", num: 4, ct: "*Settembre* è davvero nero?",
     q1: "*Settembre* è davvero un mese nero per le borse?",
     r1: "In media è il mese più *debole* della storia dell'S&P 500.",
@@ -136,9 +144,9 @@ const PRESETS = [
     cq: "Tu compri o vendi a settembre? 👇", tags: "#stagionalità #borsa #sp500 #trading #prvtradingclub" },
   { name: "— Vuoto (scrivi la tua) —", num: 5, ct: "", q1: "", r1: "", r2: "", r3: "", teaser: "", cq: "Tu cosa ne pensi? 👇", tags: "#trading #investimenti #prvtradingclub" },
 ];
-const FIELDS = ["q1", "r1", "r2", "r3", "teaser"], POST = ["cq", "tags"], COVER = ["num", "ct"];
+const FIELDS = ["q1", "r1", "r2", "r3", "end", "teaser"], POST = ["cq", "tags"], COVER = ["num", "ct"];
 $("#preset").innerHTML = PRESETS.map((p, i) => `<option value="${i}">${p.name}</option>`).join("");
-function loadPreset(i) { const p = PRESETS[i]; [...FIELDS, ...POST, ...COVER].forEach((k) => ($("#f_" + k).value = p[k] ?? "")); build(); refreshCover(); }
+function loadPreset(i) { const p = { end: "Seguimi per la *parte 2*", ...PRESETS[i] }; [...FIELDS, ...POST, ...COVER].forEach((k) => ($("#f_" + k).value = p[k] ?? "")); build(); refreshCover(); }
 $("#preset").onchange = (e) => loadPreset(+e.target.value);
 $("#pace").onchange = () => build();
 $("#style").onchange = (e) => { STYLE = e.target.value; G = PAL[STYLE]; build(); refreshCover(); };
@@ -233,7 +241,7 @@ function build() {
   if (v.q1) sc.push({ k: "q", text: v.q1, d: dur(v.q1, "q") });
   const rs = [v.r1, v.r2, v.r3].filter(Boolean);
   rs.forEach((t, i) => sc.push({ k: "r", n: i + 1, of: rs.length, text: t, d: dur(t, "r") }));
-  sc.push({ k: "end", text: v.teaser, d: $("#pace").value === "fast" ? 2.4 : 3.2 });
+  sc.push({ k: "end", title: v.end || "Seguimi per la *parte 2*", text: v.teaser, d: $("#pace").value === "fast" ? 2.4 : 3.2 });
   let t = 0; sc.forEach((s) => { s.s = t; t += s.d; s.e = t; });
   S = { scenes: sc, T: t };
   $("#dur").textContent = `Durata: ${t.toFixed(1)} secondi · ${sc.length} schermate${t > 18 ? " — un po' lungo: questo formato rende sotto i 15 secondi" : ""}`;
@@ -257,7 +265,7 @@ function drawScene(ctx, s, p, t) {
     ctx.globalAlpha = q;
     if (logo.complete && logo.naturalWidth) { const lw = 170, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.drawImage(logo, (VW - lw) / 2, 560, lw, lh); }
     ctx.globalAlpha = 1;
-    const r = rich(ctx, "Seguimi per la *parte 2*", { family: SERIF, weight: 500, size: 92, min: 60, maxW: 860, maxLines: 3, cy: 930 }, easeOut((p - .05) / .3));
+    const r = rich(ctx, s.title, { family: SERIF, weight: 500, size: 92, min: 60, maxW: 860, maxLines: 3, cy: 930 }, easeOut((p - .05) / .3));
     if (s.text) { ctx.globalAlpha = easeOut((p - .25) / .3); rich(ctx, s.text, { size: 42, min: 32, maxW: 820, maxLines: 3, cy: r.bottom + 120, weight: 400, color: G.soft }, 1); ctx.globalAlpha = 1; }
     ctx.globalAlpha = easeOut((p - .4) / .3) * .8; ctx.font = `400 21px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillText("Contenuto informativo, non è un consiglio finanziario.", VW / 2, 1520); ctx.globalAlpha = 1;
@@ -278,7 +286,7 @@ const val = (k) => $("#f_" + k).value.trim();
 function caption() {
   const q = plain(val("q1")), tags = val("tags"), cq = val("cq"), teaser = plain(val("teaser"));
   if (net === "tt") return [`${q} 👀 ${cq}`, tags].filter(Boolean).join(" ");
-  return [q, "", ...["r1", "r2", "r3"].map(val).filter(Boolean).map((x) => `▸ ${plain(x)}`), "", `${teaser ? teaser + ". " : ""}Seguimi per non perdere la parte 2.`, "", cq, "", tags].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return [q, "", ...["r1", "r2", "r3"].map(val).filter(Boolean).map((x) => `▸ ${plain(x)}`), "", `${teaser ? teaser + ". " : ""}${/parte 2/i.test(val("end")) ? "Seguimi per non perdere la parte 2." : plain(val("end")) + "."}`, "", cq, "", tags].join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 function showCaption() {
   $("#cap").value = caption(); const n = [...$("#cap").value].length;
@@ -293,7 +301,7 @@ function drawCover(ctx) {
   ctx.clearRect(0, 0, VW, VH); bg(ctx, 0, 1);
   const num = String(+$("#f_num").value || 1).padStart(2, "0"), title = $("#f_ct").value.trim() || $("#f_q1").value.trim() || "La domanda";
   spaced(ctx, "PRV · LA DOMANDA", VW / 2, 520, `600 30px ${SANS}`, G.gold, 11);
-  spaced(ctx, `N° ${num}`, VW / 2, 575, `500 24px ${SANS}`, G.soft, 7);
+  spaced(ctx, `N° ${num}${/^\s*\*?parte\s*2/i.test($("#f_q1").value) ? " · PARTE 2" : ""}`, VW / 2, 575, `500 24px ${SANS}`, G.soft, 7);
   const g = ctx.createLinearGradient(VW / 2 - 150, 0, VW / 2 + 150, 0); g.addColorStop(0, `rgba(${G.line},0)`); g.addColorStop(.5, `rgba(${G.line},.6)`); g.addColorStop(1, `rgba(${G.line},0)`); ctx.fillStyle = g; ctx.fillRect(VW / 2 - 150, 625, 300, 1.5);
   rich(ctx, title, { family: SERIF, weight: 500, size: 150, min: 84, maxW: 900, maxLines: 3, cy: 930, lh: 1.12, goldItalic: true }, 1);
   spaced(ctx, "LA RISPOSTA NEL VIDEO", VW / 2, 1360, `500 22px ${SANS}`, G.mute, 7);
