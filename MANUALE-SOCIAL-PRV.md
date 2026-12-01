@@ -259,8 +259,8 @@ Il **funnel** di PRV: contenuto social o Google → sito (Board/Tracking) → **
 
 ### 7.2 Instagram
 - **Formati:** carosello del bias (domenica), reel "Domanda" e Academy, storie.
-- **Frequenza:** un post al giorno, in prova per 4 settimane (§9), + storie 3–5 giorni su 7.
-- **Orari:** da lunedì a giovedì 19:00–21:00; venerdì 12:30–14:00; sabato 10:00–13:00; domenica 18:00–21:00.
+- **Frequenza:** 4 post a settimana (§9) + storie 3–5 giorni su 7.
+- **Orari:** lunedì e mercoledì 19:00–21:00; venerdì 12:30–14:00; domenica 18:00–21:00.
 - **Cosa spinge:** salvataggi e condivisioni più dei like. Chiudi con "💾 Salvalo" o "Mandalo a chi fa trading".
 - **Musica:** solo dalla libreria di Instagram, dall'app sul telefono (da computer non si può aggiungere).
 - **Copertine:** "Modifica copertina → Aggiungi dal rullino" con l'immagine del generatore.
@@ -341,27 +341,23 @@ Ogni guida del Tracking diventa: 1 carosello (es. "Anna e Bruno: stesso ETF, ris
 
 ## 9. Calendario e routine
 
-### 9.1 Settimana tipo (in prova dal 1/12/2026: tutti i giorni)
-| Giorno | Instagram | TikTok | X | Telegram | Fatica | Orario |
-|---|---|---|---|---|---|---|
-| **Lunedì** | Reel "Domanda" parte 1 (trading) | Stesso video | — | — | Media | 19:00–21:00 |
-| **Martedì** | **"Il Board in 15 secondi"**: registrazione dello schermo del telefono sul mercato più interessante della settimana, testo e suono aggiunti nell'app | Stesso video | — | — | Bassa | 19:00–21:00 |
-| **Mercoledì** | Reel "Domanda" parte 2 o lezione Academy | Stesso video | Thread Academy (se lezione) | — | Media | 19:00–21:00 |
-| **Giovedì** | **Investimento** (PAC, ETF, XIRR): Domanda, lezione o meme PAC, con rimando alle guide del Tracking | Stesso video | — | — | Media | 19:00–21:00 |
-| **Venerdì** | Meme del venerdì (copertina "PRV · IL MEME DEL VENERDÌ") | Stesso video | — | — | Bassa | 12:30–14:00 |
-| **Sabato** | **Dietro le quinte**: una funzione del Board/Tracking, come nasce uno strumento, la voce di Luca | Stesso video | — | — | Bassa | 10:00–13:00 |
-| **Domenica** | **Bias**: carosello + reel | Reel bias | Post bias | **Bias** | Media | 18:00–21:00 |
+### 9.1 Settimana tipo
+| Giorno | Instagram | TikTok | X | Telegram | Orario |
+|---|---|---|---|---|---|
+| **Lunedì** | Reel "Domanda" parte 1 | Stesso video | — | — | 19:00–21:00 |
+| **Mercoledì** | Reel "Domanda" parte 2 o lezione Academy | Stesso video | Thread Academy (se lezione) | — | 19:00–21:00 |
+| **Venerdì** | Contenuto leggero: meme del venerdì (copertina "PRV · IL MEME DEL VENERDÌ") | Stesso video | — | — | 12:30–14:00 |
+| **Domenica** | **Bias**: carosello + reel | Reel bias | Post bias | **Bias** | 18:00–21:00 |
+| Facoltativo | Storie: "Il Board in 15 secondi", dietro le quinte, immagine del meme | 1 video in più (mar o gio) | — | — | — |
 
 Pubblica Instagram e TikTok a qualche ora di distanza, così rispondi ai commenti di uno alla volta. Su TikTok massimo un video al giorno, sempre dall'app sul telefono.
 
-**Regole della prova (4 settimane, fino al 28/12/2026):**
-- Se una settimana manca il tempo, si tolgono prima **martedì, giovedì e sabato**: lunedì, mercoledì, venerdì e domenica restano sempre.
-- A fine prova si confronta la **copertura media per post** con quella delle settimane a 4 post: se scende molto, si torna a 4–5 giorni; se tiene, si continua.
+Le idee dei giorni in più ("Il Board in 15 secondi", investimento del giovedì, dietro le quinte) restano utili come **storie** o come video in più su TikTok, senza appesantire il feed.
 
-### 9.2 Routine operativa (circa 6–8 ore a settimana)
-- **Sabato (2–2,5 ore):** genera il bias con i dati aggiornati (dopo il COT del venerdì sera) e programmalo per domenica; prepara e programma i contenuti da lunedì a giovedì.
+### 9.2 Routine operativa (circa 4–5 ore a settimana)
+- **Sabato (1–1,5 ore):** genera il bias con i dati aggiornati (dopo il COT del venerdì sera) e programmalo per domenica; prepara e programma i video di lunedì e mercoledì.
 - **Giovedì sera (15 min):** prepara il meme del venerdì.
-- **Ogni giorno (20 min):** rispondi ai commenti; su TikTok usa l'account in modo normale (segui, guarda, commenta nel tuo settore).
+- **Ogni giorno (15–20 min):** rispondi ai commenti; su TikTok usa l'account in modo normale (segui, guarda, commenta nel tuo settore).
 - **Domenica (15 min):** controlla il bias prima che esca, poi revisione settimanale (§14).
 
 ### 9.3 Programmazione
@@ -647,6 +643,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 28/11/2026 | Calendario: martedì, giovedì, sabato, domenica | Sostenibile con il tempo disponibile |
 | 30/11/2026 | **Nuovo calendario: lunedì, mercoledì, venerdì, domenica** (venerdì 12:30–14:00) | Scelta di Luca; il venerdì a pranzo coincide con un picco di traffico su Umami; la parte 1 della Domanda il giorno dopo il bias tiene alta l'attenzione a inizio settimana |
 | 01/12/2026 | **Pubblicazione tutti i giorni, in prova per 4 settimane** (martedì "Il Board in 15 secondi", giovedì investimento, sabato dietro le quinte) | Scelta di Luca; i giorni aggiunti sono a bassa fatica; verifica della copertura media a fine prova |
+| 01/12/2026 | **Si resta a 4 post a settimana** (lunedì, mercoledì, venerdì, domenica); i formati dei giorni in più diventano storie o video extra su TikTok | Scelta di Luca: costanza sostenibile prima della quantità |
 | 28/11/2026 | Nuovo formato "La Domanda" + copertina di serie | Il video "90%" (727 visual.) è il miglior risultato |
 | 28/11/2026 | Stile avorio come variante (1 post ogni 3–4) | Spezzare la griglia, test A/B |
 | 28/11/2026 | Video con traccia audio silenziosa | Distribuzione TikTok ferma; file uguali a quelli del telefono |
