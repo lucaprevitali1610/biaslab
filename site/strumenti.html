@@ -106,7 +106,11 @@ function buildFields() {
   $("#fields").innerHTML = pr.s.map((x, i) => `<div class="sl"><b>${names[i]}</b>
     <label class="fld"><span>Titolo <em>*parola* = oro</em></span><input type="text" id="t${i}" value="${x.t.replace(/"/g, "&quot;")}"></label>
     <label class="fld"><span>${i === 4 ? "Righe sotto (separa con ·)" : "Testo"}</span><input type="text" id="c${i}" value="${x.c.replace(/"/g, "&quot;")}"></label>
-    ${i < 4 ? `<label class="fld"><span>${i === 0 ? "Foto" : "Screenshot"}</span><input type="file" id="f${i}" accept="image/*"></label>` : ""}</div>`).join("");
+    ${i < 4 ? `<label class="fld"><span>${i === 0 ? "Foto" : "Screenshot"}</span><input type="file" id="f${i}" accept="image/*"></label>` : ""}
+    ${i === 0 ? `<label class="fld"><span>Zoom <em id="vz">100%</em></span><input type="range" id="pz" min="100" max="200" value="100" style="width:100%"></label>
+    <label class="fld"><span>Sposta orizzontale <em id="vx">0</em></span><input type="range" id="px" min="-50" max="50" value="0" style="width:100%"></label>
+    <label class="fld"><span>Sposta verticale <em id="vy">0</em></span><input type="range" id="py" min="-50" max="50" value="0" style="width:100%"></label>` : ""}</div>`).join("");
+  ["pz", "px", "py"].forEach((id) => $("#" + id).addEventListener("input", () => { $("#vz").textContent = $("#pz").value + "%"; $("#vx").textContent = $("#px").value; $("#vy").textContent = $("#py").value; drawAll(); }));
   pr.s.forEach((_, i) => {
     ["t", "c"].forEach((k) => $(`#${k}${i}`).addEventListener("input", drawAll));
     const f = $(`#f${i}`); if (f) f.onchange = () => { const file = f.files[0]; if (!file) return; const im = new Image(); im.onload = () => { IMG[i] = im; drawAll(); }; im.src = URL.createObjectURL(file); };
@@ -167,16 +171,18 @@ function footer(ctx, k) {
   if (logo.complete && logo.naturalWidth) { const lw = 64, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.globalAlpha = .8; ctx.drawImage(logo, 70, H - 70 - lh, lw, lh); ctx.globalAlpha = 1; }
   if (k < N - 1) { ctx.font = `600 22px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText("Scorri →", W - 70, H - 78); }
 }
-function cover(ctx, im, x, y, w, h) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore(); }
+// riempie il riquadro; zoom in %, dx/dy da −50 a +50 (spostano l'inquadratura dentro la foto)
+function cover(ctx, im, x, y, w, h, zoom = 100, dx = 0, dy = 0) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight) * zoom / 100, iw = im.naturalWidth * r, ih = im.naturalHeight * r;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(im, x + (w - iw) * (.5 + dx / 100), y + (h - ih) * (.5 + dy / 100), iw, ih); ctx.restore(); }
 
 function slideCover(ctx) {
   const im = IMG[0];
-  if (im) { cover(ctx, im, 0, 0, W, H); }
+  if (im) { cover(ctx, im, 0, 0, W, H, +$("#pz").value, +$("#px").value, +$("#py").value); }
   else { bg(ctx, 0); ctx.setLineDash([14, 12]); ctx.strokeStyle = `rgba(${G.line},.5)`; ctx.lineWidth = 3; ctx.strokeRect(90, 220, W - 180, 560); ctx.setLineDash([]);
     ctx.font = `500 30px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Carica la foto della tua scrivania", W / 2, 500); }
   // velatura per leggere il titolo sulla foto
-  const g = ctx.createLinearGradient(0, H * .35, 0, H); g.addColorStop(0, "rgba(6,6,7,0)"); g.addColorStop(.55, "rgba(6,6,7,.78)"); g.addColorStop(1, "rgba(6,6,7,.94)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const gt = ctx.createLinearGradient(0, 0, 0, 220); gt.addColorStop(0, "rgba(6,6,7,.6)"); gt.addColorStop(1, "rgba(6,6,7,0)"); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 220);
+  const g = ctx.createLinearGradient(0, H * .42, 0, H); g.addColorStop(0, "rgba(6,6,7,0)"); g.addColorStop(.5, "rgba(6,6,7,.72)"); g.addColorStop(1, "rgba(6,6,7,.93)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const gt = ctx.createLinearGradient(0, 0, 0, 200); gt.addColorStop(0, "rgba(6,6,7,.5)"); gt.addColorStop(1, "rgba(6,6,7,0)"); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 200);
   const keep = G; G = PAL.dark;                      // sulla foto il testo è sempre chiaro
   spaced(ctx, PRESETS[P].label, W / 2, 96, `600 26px ${SANS}`, G.gold, 10);
   const r = rich(ctx, $("#t0").value, { size: 92, min: 60, maxW: 900, maxLines: 3, y: 1000 });
