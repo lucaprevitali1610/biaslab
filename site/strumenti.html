@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carosello strumenti — generatore · PRV</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--bg)}
+  .gen{max-width:1320px;margin:0 auto;padding:28px 24px 60px}
+  .gen-h{margin-bottom:20px}
+  .gen-h h1{margin:0;font:700 28px var(--head);letter-spacing:-.03em}
+  .gen-h .sub{color:var(--mute);margin-top:4px}
+  .gen-grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;align-items:start}
+  .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .slides figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .slides canvas{width:100%;height:auto;border-radius:8px;display:block}
+  .slides figcaption{font-size:12px;color:var(--mute);margin-top:6px;display:flex;justify-content:space-between}
+  .card h2{margin:0 0 10px;font-size:15px}
+  .fld{display:block;margin-bottom:9px}
+  .fld span{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:4px}
+  .fld input[type=text],.fld textarea,.fld select{width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:13.5px/1.45 Inter,system-ui,sans-serif}
+  .fld textarea{resize:vertical;min-height:52px}
+  .fld input[type=file]{font-size:12.5px;color:var(--mute);width:100%}
+  .sl{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .sl b{display:block;font-size:13px;margin-bottom:8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+  .note{font-size:12.5px;color:var(--mute);line-height:1.5}
+  @media (max-width:1050px){.gen-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="gen">
+  <div class="gen-h"><div class="eyebrow">PRV · strumento interno</div><h1>Carosello strumenti</h1>
+    <div class="sub">Presentazione di PRV Board o PRV Tracking con la tua foto e i tuoi screenshot · 5 slide 1080×1350 (4:5), pronte da fissare in alto sul profilo</div></div>
+  <div class="gen-grid">
+    <div>
+      <div class="slides" id="slides"></div>
+      <p class="note" style="margin-top:14px">Slide 1: una <b>foto vera</b> della tua scrivania con il sito aperto (luce naturale, niente notifiche o dati personali sullo schermo). Slide 2–4: <b>screenshot</b> del sito, dal computer (orizzontali) o dal telefono (verticali): il riquadro si adatta da solo. Le immagini restano nel tuo browser, non vengono caricate da nessuna parte.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Impostazioni</h2>
+        <label class="fld"><span>Modello</span><select id="preset"><option value="board">PRV Board</option><option value="tracking">PRV Tracking</option></select></label>
+        <label class="fld"><span>Stile</span><select id="style"><option value="dark">Scuro (marmo nero e oro)</option><option value="ivory">Avorio (marmo chiaro, testo scuro)</option></select></label>
+        <div id="fields"></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Testo del post</h2>
+        <label class="fld"><span>Instagram</span><textarea id="cap" style="min-height:190px" spellcheck="false"></textarea></label>
+        <div class="row"><button class="btn ghost" id="copy">Copia testo</button></div>
+      </div>
+      <div class="card">
+        <div class="row"><button class="btn" id="zip">Scarica le 5 slide (ZIP) <span class="arr">↓</span></button></div>
+        <p class="note" id="st" style="margin:10px 0 0"></p>
+        <p class="note" style="margin:8px 0 0">Dopo la pubblicazione: ⋯ sul post → <b>Fissa sul profilo</b>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const W = 1080, H = 1350, N = 5;
+const SERIF = '"Playfair Display", Georgia, serif', SANS = "Inter, system-ui, sans-serif", MONO = '"IBM Plex Mono", monospace';
+const marble = new Image(); marble.src = "marmo-1.jpg";
+const logo = new Image(); logo.src = "prv-logo.svg";
+const PAL = {
+  dark:  { ink: "#f3ede0", soft: "#c9c0aa", mute: "#8f877a", gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", line: "214,191,134", veil: "rgba(6,6,7,.7)", vig: "rgba(0,0,0,.5)", frame: "#16171b", bar: "#202228", barTxt: "#8f877a" },
+  ivory: { ink: "#1d1913", soft: "#4a4237", mute: "#7d7466", gold: "#a8843f", goldHi: "#c9a55c", goldLo: "#6f5322", line: "150,118,58", veil: "rgba(247,242,232,.5)", vig: "rgba(200,188,165,.35)", frame: "#ffffff", bar: "#efe9dd", barTxt: "#7d7466" },
+};
+let STY = "dark", G = PAL.dark;
+
+/* ------------------------------------------------------------ modelli di testo */
+const PRESETS = {
+  board: {
+    label: "PRV BOARD", url: "board.prvjournal.com",
+    s: [
+      { t: "Il bias della settimana, *in una pagina*.", c: "Gratis, aggiornato ogni giorno." },
+      { t: "Quale valuta è *forte*, quale è debole", c: "Dati macro e posizionamento COT per le 8 valute principali, ogni giorno." },
+      { t: "Un punteggio per *ogni mercato*", c: "28 coppie forex, indici e materie prime: macro, COT e stagionalità in un numero." },
+      { t: "Cosa succede *di solito* in questo periodo", c: "Stagionalità a 5, 10, 15 e 20 anni, con il test di qualsiasi periodo." },
+      { t: "Gratis. *Senza registrazione*.", c: "Analisi completa: link in bio · Il bias ogni domenica su Telegram: t.me/prvbias" },
+    ],
+    cap: "📊 PRV Board: il bias della settimana in una pagina\n\nPrima: calendario economico, report COT e grafici di stagionalità su quattro siti diversi, in inglese.\nOra: una dashboard sola, gratis e aggiornata ogni giorno.\n\n▸ Forza delle 8 valute principali\n▸ Un punteggio per 28 coppie forex, indici e materie prime\n▸ Stagionalità a 5, 10, 15 e 20 anni\n\nSenza registrazione, senza pubblicità. Link in bio 👉 board.prvjournal.com\n📬 Il bias ogni domenica su Telegram: t.me/prvbias\n\n💾 Salvalo per quando prepari la prossima settimana.\n\n⚠️ Contenuto informativo, non è un consiglio finanziario.\n\n#forex #trading #cotreport #analisifondamentale #prvtradingclub",
+  },
+  tracking: {
+    label: "PRV TRACKING", url: "tracking.prvjournal.com",
+    s: [
+      { t: "Il tuo portafoglio, *sempre aggiornato*.", c: "Gratis, senza account." },
+      { t: "Tutti i tuoi ETF *in un colpo d'occhio*", c: "Prezzi aggiornati per ETF, azioni e crypto, con valore e utile in tempo reale." },
+      { t: "Il rendimento *reale* del tuo PAC", c: "XIRR e TWR calcolati da soli, con il confronto con un indice." },
+      { t: "Drawdown e *mese per mese*", c: "Quanto sei sceso dal massimo e come è andato ogni mese, al netto dei versamenti." },
+      { t: "I tuoi dati restano *nel tuo browser*.", c: "Gratis, senza account: link in bio · Importa le operazioni da Scalable Capital in un minuto" },
+    ],
+    cap: "📈 PRV Tracking: il tuo portafoglio, sempre aggiornato\n\nIl broker ti dice +40%? Forse non è il tuo rendimento. Con PRV Tracking vedi quello reale.\n\n▸ Prezzi aggiornati di ETF, azioni e crypto\n▸ Rendimento reale del PAC (XIRR) e TWR\n▸ Drawdown, mesi migliori e peggiori, confronto con un indice\n▸ Import da Scalable Capital\n\nGratis, senza account: i dati restano nel tuo browser. Link in bio 👉 tracking.prvjournal.com\n\n💾 Salvalo per quando vuoi fare il punto sul tuo PAC.\n\n⚠️ Contenuto informativo, non è un consiglio finanziario.\n\n#pac #etf #investimenti #finanzapersonale #prvtradingclub",
+  },
+};
+const IMG = new Array(N).fill(null);
+let P = "board";
+
+function buildFields() {
+  const pr = PRESETS[P], names = ["1 · Copertina (foto vera)", "2 · Screenshot", "3 · Screenshot", "4 · Screenshot", "5 · Chiusura"];
+  $("#fields").innerHTML = pr.s.map((x, i) => `<div class="sl"><b>${names[i]}</b>
+    <label class="fld"><span>Titolo <em>*parola* = oro</em></span><input type="text" id="t${i}" value="${x.t.replace(/"/g, "&quot;")}"></label>
+    <label class="fld"><span>${i === 4 ? "Righe sotto (separa con ·)" : "Testo"}</span><input type="text" id="c${i}" value="${x.c.replace(/"/g, "&quot;")}"></label>
+    ${i < 4 ? `<label class="fld"><span>${i === 0 ? "Foto" : "Screenshot"}</span><input type="file" id="f${i}" accept="image/*"></label>` : ""}</div>`).join("");
+  pr.s.forEach((_, i) => {
+    ["t", "c"].forEach((k) => $(`#${k}${i}`).addEventListener("input", drawAll));
+    const f = $(`#f${i}`); if (f) f.onchange = () => { const file = f.files[0]; if (!file) return; const im = new Image(); im.onload = () => { IMG[i] = im; drawAll(); }; im.src = URL.createObjectURL(file); };
+  });
+  $("#cap").value = pr.cap;
+}
+
+/* ------------------------------------------------------------ disegno */
+function goldG(ctx, x0, x1) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, G.goldHi); g.addColorStop(.5, G.gold); g.addColorStop(1, G.goldLo); return g; }
+function spaced(ctx, s, x, y, font, color, sp) {
+  ctx.font = font; const w = [...s].reduce((a, ch) => a + ctx.measureText(ch).width + sp, -sp); let cx = x - w / 2;
+  ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; for (const ch of s) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; }
+}
+let marbleIv = null;
+function ivoryMarble() {
+  if (marbleIv || !(marble.complete && marble.naturalWidth)) return marbleIv;
+  const c = document.createElement("canvas"), w = Math.min(1600, marble.naturalWidth), h = Math.round(w * marble.naturalHeight / marble.naturalWidth);
+  c.width = w; c.height = h; const x = c.getContext("2d"); x.drawImage(marble, 0, 0, w, h);
+  const im = x.getImageData(0, 0, w, h), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const r = 255 - d[i], g = 255 - d[i + 1], b = 255 - d[i + 2], l = (r + g + b) / 3;
+    d[i] = Math.min(255, l * .9 + r * .1 + 12); d[i + 1] = Math.min(255, l * .9 + g * .1 + 5); d[i + 2] = Math.max(0, l * .9 + b * .1 - 8); }
+  x.putImageData(im, 0, 0); marbleIv = c; return c;
+}
+function bg(ctx, k) {
+  const M = STY === "ivory" ? ivoryMarble() : (marble.complete && marble.naturalWidth ? marble : null);
+  if (M) { const r = Math.max(W / M.width, H / M.height) * 1.15, w = M.width * r, h = M.height * r; ctx.drawImage(M, (W - w) / 2 - k * 60, (H - h) / 2 - k * 30, w, h); }
+  else { ctx.fillStyle = STY === "ivory" ? "#f4eee3" : "#0b0a09"; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = G.veil; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W / 2, H * .45, 60, W / 2, H * .45, H * .75); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, G.vig); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+// testo con parole in oro corsivo (*così*), centrato, righe bilanciate
+function rich(ctx, text, o) {
+  const words = []; let gold = false, cur = null;
+  for (const ch of String(text || "").trim()) { if (ch === "*") { gold = !gold; continue; } if (/\s/.test(ch)) { cur = null; continue; }
+    if (!cur) { cur = []; words.push(cur); } const last = cur[cur.length - 1]; if (last && last.g === gold) last.t += ch; else cur.push({ t: ch, g: gold }); }
+  let size = o.size, L, font;
+  const lay = (mw) => { const out = []; let line = [], lw = 0; ctx.font = font(false); const sp = ctx.measureText(" ").width;
+    words.forEach((w) => { const x = w.reduce((a, q) => { ctx.font = font(q.g); return a + ctx.measureText(q.t).width; }, 0); if (line.length && lw + sp + x > mw) { out.push({ ws: line, w: lw }); line = []; lw = 0; } line.push(w); lw += (line.length > 1 ? sp : 0) + x; });
+    if (line.length) out.push({ ws: line, w: lw }); out.sp = sp; return out; };
+  for (;;) { font = (g) => `${g ? "italic " : ""}500 ${size}px ${SERIF}`; L = lay(o.maxW); if (L.length <= o.maxLines || size <= o.min) break; size -= 4; }
+  let w = o.maxW; const n = L.length; while (n > 1 && w > o.maxW * .55) { const t = lay(w - 12); if (t.length !== n) break; L = t; w -= 12; }
+  const lh = size * 1.14, top = o.align === "top" ? o.y : o.y - (L.length - 1) * lh / 2;
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  L.forEach((ln, i) => { let x = (o.x ?? W / 2) - (o.left ? 0 : ln.w / 2); ln.ws.forEach((wd) => { wd.forEach((q) => { ctx.font = font(q.g); const mw = ctx.measureText(q.t).width; ctx.fillStyle = q.g ? goldG(ctx, x, x + mw) : (o.color || G.ink); ctx.fillText(q.t, x, top + i * lh); x += mw; }); x += L.sp; }); });
+  return { top, bottom: top + (L.length - 1) * lh, size };
+}
+function para(ctx, text, y, font, color, maxW, lh) {
+  ctx.font = font; const words = String(text || "").split(/\s+/); const lines = []; let l = "";
+  for (const w of words) { const t = l ? l + " " + w : w; if (ctx.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } if (l) lines.push(l);
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; lines.forEach((x, i) => ctx.fillText(x, W / 2, y + i * lh)); return y + (lines.length - 1) * lh;
+}
+function header(ctx, i) {
+  const pr = PRESETS[P];
+  spaced(ctx, pr.label, W / 2, 96, `600 26px ${SANS}`, G.gold, 10);
+  spaced(ctx, `${i + 1} / ${N}`, W / 2, 136, `500 20px ${SANS}`, G.mute, 6);
+}
+function footer(ctx, k) {
+  if (logo.complete && logo.naturalWidth) { const lw = 64, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.globalAlpha = .8; ctx.drawImage(logo, 70, H - 70 - lh, lw, lh); ctx.globalAlpha = 1; }
+  if (k < N - 1) { ctx.font = `600 22px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText("Scorri →", W - 70, H - 78); }
+}
+function cover(ctx, im, x, y, w, h) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore(); }
+
+function slideCover(ctx) {
+  const im = IMG[0];
+  if (im) { cover(ctx, im, 0, 0, W, H); }
+  else { bg(ctx, 0); ctx.setLineDash([14, 12]); ctx.strokeStyle = `rgba(${G.line},.5)`; ctx.lineWidth = 3; ctx.strokeRect(90, 220, W - 180, 560); ctx.setLineDash([]);
+    ctx.font = `500 30px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Carica la foto della tua scrivania", W / 2, 500); }
+  // velatura per leggere il titolo sulla foto
+  const g = ctx.createLinearGradient(0, H * .35, 0, H); g.addColorStop(0, "rgba(6,6,7,0)"); g.addColorStop(.55, "rgba(6,6,7,.78)"); g.addColorStop(1, "rgba(6,6,7,.94)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const gt = ctx.createLinearGradient(0, 0, 0, 220); gt.addColorStop(0, "rgba(6,6,7,.6)"); gt.addColorStop(1, "rgba(6,6,7,0)"); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 220);
+  const keep = G; G = PAL.dark;                      // sulla foto il testo è sempre chiaro
+  spaced(ctx, PRESETS[P].label, W / 2, 96, `600 26px ${SANS}`, G.gold, 10);
+  const r = rich(ctx, $("#t0").value, { size: 92, min: 60, maxW: 900, maxLines: 3, y: 1000 });
+  para(ctx, $("#c0").value, r.bottom + 100, `500 34px ${SANS}`, G.soft, 860, 46);
+  footer(ctx, 0); G = keep;
+}
+function slideShot(ctx, i) {
+  bg(ctx, i); header(ctx, i);
+  const r = rich(ctx, $(`#t${i}`).value, { size: 70, min: 48, maxW: 900, maxLines: 2, y: 200, align: "top" });
+  // riquadro tipo browser che si adatta alla forma dello screenshot
+  const im = IMG[i], topY = r.bottom + 70, maxW = 920, maxH = H - topY - 250, bar = 46;
+  let fw = maxW, fh = maxH;
+  if (im) { const a = im.naturalWidth / im.naturalHeight; fh = Math.min(maxH, (maxW) / a + bar); fw = Math.min(maxW, (fh - bar) * a); fh = fw / a + bar; }
+  const fx = (W - fw) / 2, fy = topY;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = G.frame; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 22); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = `rgba(${G.line},.35)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 22); ctx.stroke();
+  ctx.fillStyle = G.bar; ctx.beginPath(); ctx.roundRect(fx, fy, fw, bar, [22, 22, 0, 0]); ctx.fill();
+  ["#ee6a5f", "#f5be4f", "#62c554"].forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(fx + 28 + k * 22, fy + bar / 2, 7, 0, Math.PI * 2); ctx.fill(); });
+  if (fw > 420) { ctx.font = `500 20px ${MONO}`; ctx.fillStyle = G.barTxt; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(PRESETS[P].url, fx + fw / 2, fy + bar / 2 + 1); }
+  if (im) { ctx.save(); ctx.beginPath(); ctx.roundRect(fx, fy + bar, fw, fh - bar, [0, 0, 22, 22]); ctx.clip(); ctx.drawImage(im, fx, fy + bar, fw, fh - bar); ctx.restore(); }
+  else { ctx.font = `500 28px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Carica uno screenshot", W / 2, fy + fh / 2); }
+  para(ctx, $(`#c${i}`).value, fy + fh + 80, `500 32px ${SANS}`, G.soft, 880, 44);
+  footer(ctx, i);
+}
+function slideEnd(ctx) {
+  bg(ctx, 4); header(ctx, 4);
+  if (logo.complete && logo.naturalWidth) { const lw = 150, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.drawImage(logo, (W - lw) / 2, 300, lw, lh); }
+  const r = rich(ctx, $("#t4").value, { size: 86, min: 56, maxW: 900, maxLines: 3, y: 620 });
+  const items = $("#c4").value.split("·").map((s) => s.trim()).filter(Boolean);
+  let y = r.bottom + 130;
+  items.forEach((t, k) => {
+    ctx.font = `600 32px ${SANS}`; const tw = Math.min(900, ctx.measureText(t).width + 80), x = (W - tw) / 2;
+    ctx.strokeStyle = k === 0 ? G.gold : `rgba(${G.line},.45)`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(x, y - 38, tw, 76, 38); ctx.stroke();
+    ctx.fillStyle = k === 0 ? G.gold : G.soft; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t, W / 2, y + 1); y += 110;
+  });
+  ctx.font = `400 21px ${SANS}`; ctx.fillStyle = G.mute; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("Contenuto informativo, non è un consiglio finanziario.", W / 2, H - 150);
+  footer(ctx, 4);
+}
+function drawSlide(ctx, i) { ctx.clearRect(0, 0, W, H); if (i === 0) slideCover(ctx); else if (i === N - 1) slideEnd(ctx); else slideShot(ctx, i); }
+function drawAll() { document.querySelectorAll("#slides canvas").forEach((c, i) => drawSlide(c.getContext("2d"), i)); }
+
+/* ------------------------------------------------------------ ZIP (solo archiviazione, nessuna compressione) */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const now = new Date(), dosT = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1), dosD = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(10, dosT, true); h.setUint16(12, dosD, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(h.buffer), name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(12, dosT, true); c.setUint16(14, dosD, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + sz;
+  }
+  const csz = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+$("#zip").onclick = async () => {
+  const files = [], tag = P + (STY === "ivory" ? "-avorio" : "");
+  for (let i = 0; i < N; i++) { const c = document.createElement("canvas"); c.width = W; c.height = H; drawSlide(c.getContext("2d"), i);
+    const b = await new Promise((r) => c.toBlob(r, "image/png")); files.push({ name: `${String(i + 1).padStart(2, "0")}-carosello-${tag}.png`, data: new Uint8Array(await b.arrayBuffer()) }); }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `carosello-${tag}.zip`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $("#st").textContent = IMG.slice(0, 4).every(Boolean) ? "ZIP scaricato ✓" : "ZIP scaricato ✓ · attenzione: mancano alcune immagini (restano i riquadri vuoti).";
+};
+$("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#cap").value); $("#copy").textContent = "Copiato ✓"; } catch { $("#cap").select(); document.execCommand("copy"); } setTimeout(() => ($("#copy").textContent = "Copia testo"), 1500); };
+$("#preset").onchange = (e) => { P = e.target.value; IMG.fill(null); buildFields(); drawAll(); };
+$("#style").onchange = (e) => { STY = e.target.value; G = PAL[STY]; drawAll(); };
+
+(async () => {
+  $("#slides").innerHTML = [...Array(N)].map((_, i) => `<figure><canvas width="${W}" height="${H}"></canvas><figcaption><span>Slide ${i + 1}</span><span>${["copertina", "screenshot", "screenshot", "screenshot", "chiusura"][i]}</span></figcaption></figure>`).join("");
+  buildFields();
+  await Promise.all(["500 60px 'Playfair Display'", "italic 500 60px 'Playfair Display'", "500 30px Inter", "600 30px Inter", "500 20px 'IBM Plex Mono'"].map((f) => document.fonts.load(f)));
+  await Promise.all([marble, logo].map((im) => new Promise((r) => (im.complete ? r() : (im.onload = im.onerror = r)))));
+  drawAll();
+})();
+</script>
+<script src="vendor/gen-nav.js"></script>
+</body>
+</html>

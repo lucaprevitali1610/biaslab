@@ -1,6 +1,6 @@
 /* PRV · barra in cima a ogni generatore interno, con i link a tutti gli altri */
 (function () {
-  var L = [["bias.html", "Bias"], ["domanda.html", "Domanda"], ["edu.html", "Educativo"], ["crash.html", "La caduta"], ["meme.html", "Meme"], ["evidenza.html", "Storie in evidenza"]];
+  var L = [["bias.html", "Bias"], ["domanda.html", "Domanda"], ["edu.html", "Educativo"], ["crash.html", "La caduta"], ["meme.html", "Meme"], ["strumenti.html", "Carosello strumenti"], ["evidenza.html", "Storie in evidenza"]];
   var here = location.pathname.split("/").pop() || "index.html";
   var css = document.createElement("style");
   css.textContent = ".gnav{position:sticky;top:0;z-index:100;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 24px;background:rgba(14,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line,#26262b);font:500 13px Inter,system-ui,sans-serif}" +

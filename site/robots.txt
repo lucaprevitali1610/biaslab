@@ -6,5 +6,6 @@ Disallow: /meme.html
 Disallow: /crash.html
 Disallow: /domanda.html
 Disallow: /evidenza.html
+Disallow: /strumenti.html
 
 Sitemap: https://board.prvjournal.com/sitemap.xml
