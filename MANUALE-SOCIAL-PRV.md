@@ -322,12 +322,12 @@ Brevo o MailerLite (europei, piano gratuito). Modulo "Ricevi il bias ogni domeni
 - **Formato:** video 10–15 s: domanda nel primo fotogramma → risposta in 3 schermate → "Seguimi per la parte 2".
 - **Parte 1 lunedì, parte 2 mercoledì:** la parte 2 cita la parte 1 nella prima schermata. Se una settimana non c'è tempo per la parte 2, cambia la chiusura in "Seguimi per altre domande così".
 - **Copertina:** "PRV · LA DOMANDA · N° XX", titolo breve con una parola in oro.
-- **Generatore:** `domanda.html` (4 copioni pronti + vuoto).
+- **Generatore:** `domanda.html` (9 copioni pronti + vuoto).
 - **Regola del gancio:** un dolore concreto o un numero sorprendente nella domanda. Mai domande generiche ("Cos'è il trading?").
 
 ### 8.3 PRV Academy (lezioni)
 - **Formato:** video 20–35 s (gancio, il problema, 3 punti, in sintesi, chiusura) + carosello opzionale + thread X.
-- **Generatore:** `edu.html` (COT, stagionalità, XIRR, drawdown pronti).
+- **Generatore:** `edu.html` (10 lezioni pronte: COT, stagionalità, XIRR, drawdown, forza delle valute, sorpresa contro previsione, tassi e valute, rischio per trade, il trade in R, Monte Carlo).
 - **Frequenza:** 2 al mese, al posto di una "Domanda" del mercoledì.
 - **Backlog lezioni:** vedi §10.2.
 
@@ -372,7 +372,7 @@ Le idee dei giorni in più ("Il Board in 15 secondi", investimento del giovedì,
 ## 10. Banca idee
 
 ### 10.1 Domande (serie "La Domanda")
-**Già pronte nel generatore:** perdi anche quando hai ragione · il dato del venerdì (COT) · il tuo +40% è vero? · settembre mese nero?
+**Già pronte nel generatore:** perdi anche quando hai ragione · il dato del venerdì (COT) · il tuo +40% è vero? · settembre mese nero? · quanto rischiare per trade? · il backtest funziona, il conto no (+ parte 2 col Journal) · sbagliare 6 trade su 10 e guadagnare · drawdown del 30%
 
 **Trading**
 1. Perché il tuo stop loss viene preso proprio prima dell'inversione?
@@ -398,14 +398,16 @@ Le idee dei giorni in più ("Il Board in 15 secondi", investimento del giovedì,
 
 ### 10.2 Lezioni PRV Academy (backlog)
 1. ✅ COT report · 2. ✅ Stagionalità · 3. ✅ XIRR · 4. ✅ Drawdown
-5. Forza delle valute: come si misura
-6. Dati macro: sorpresa contro previsione
-7. Tassi d'interesse e valute
-8. Rischio per trade e dimensione della posizione
+5. ✅ Forza delle valute: come si misura
+6. ✅ Dati macro: sorpresa contro previsione
+7. ✅ Tassi d'interesse e valute
+8. ✅ Rischio per trade e dimensione della posizione
 9. Correlazioni tra coppie
 10. TWR contro XIRR
 11. Indici e dollaro: il "risk on / risk off"
 12. Come preparare il bias della settimana in 10 minuti (con il Board)
+13. ✅ Il trade in R (Journal)
+14. ✅ Monte Carlo: quante perdite di fila (Journal)
 
 ### 10.3 Idee per Reddit
 - r/ItaliaPersonalFinance: "Ho fatto due conti: stesso ETF, stesso periodo, +7% e −7% annuo. Il motivo è quando hai versato" (dalla guida XIRR).
@@ -654,6 +656,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 29/11/2026 | Frase "Potrei avere posizioni" nei testi del bias | Trasparenza richiesta dalle regole europee |
 | 30/11/2026 | Adottato questo manuale e la revisione domenicale | Continuità del lavoro tra le sessioni |
 | 04/12/2026 | **PRV Journal · Backtest online su app.prvjournal.com** come terzo strumento sul sito (scheda al posto di "In arrivo"); lancio con il carosello del modello "PRV Journal" in `strumenti.html` nello slot del mercoledì | Gratis e senza account come Board e Tracking; nessun costo di server; contenuto pronto per il feed |
+| 04/12/2026 | Nuovi copioni pronti: 6 lezioni in `edu.html` (N° 05–08, 13, 14) e 5 Domande in `domanda.html` (N° 05–08, con la parte 2 del backtest per il lancio del Journal); slide 3 del carosello Board corretta (COT ogni settimana, non ogni giorno); testo IG del bias ridotto a 4 emoji (§4.4) | Backlog del §10 pronto da usare; coerenza con le regole su emoji e dati |
 
 ---
 
