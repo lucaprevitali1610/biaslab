@@ -49,6 +49,7 @@ Regola d'oro: **costanza > perfezione.** Un post buono pubblicato in orario vale
 |---|---|---|---|
 | **PRV Board** | board.prvjournal.com | Trader forex, indici, materie prime | Bias settimanale: dati macro, COT (CFTC) e stagionalità in un punteggio |
 | **PRV Tracking** | tracking.prvjournal.com | Chi investe con PAC ed ETF | Portafoglio con prezzi aggiornati, XIRR, TWR, drawdown, senza account |
+| **PRV Journal · Backtest** | app.prvjournal.com | Trader che fanno backtest | Journal dei trade in R: statistiche, analisi dell'edge, Monte Carlo; senza account, anche offline, 50 trade di esempio alla prima apertura |
 | **prvjournal.com** | prvjournal.com | Tutti | Vetrina del progetto e di chi c'è dietro |
 
 ### 2.2 Missione
@@ -228,7 +229,7 @@ Tutti i video escono in **MP4 H.264 standard con traccia audio silenziosa**: la 
 ### 6.4 Siti e pagine SEO
 - 39 pagine mercato `board.prvjournal.com/mercati/<mercato>/`, 8 pagine valuta `/valute/<valuta>/`, indice `/mercati/`: generate e aggiornate dalla pipeline.
 - 3 guide sul Tracking: `/guide/rendimento-reale-pac-xirr/`, `/guide/importare-scalable-capital/`, `/guide/xirr-vs-twr/`.
-- Sitemap: prvjournal.com, tracking.prvjournal.com e board.prvjournal.com `/sitemap.xml`, inviate a Google Search Console (proprietà "Dominio" prvjournal.com).
+- Sitemap: prvjournal.com, tracking.prvjournal.com, board.prvjournal.com e app.prvjournal.com `/sitemap.xml`, inviate a Google Search Console (proprietà "Dominio" prvjournal.com).
 
 ### 6.5 Statistiche
 - **Umami** (senza cookie), un solo sito per i tre domini: usa **Filter → Hostname** per separarli.
@@ -652,6 +653,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 29/11/2026 | Fonti dati (Yahoo, Forex Factory) restano per ora | Licenze troppo costose finché è gratuito; riga "Fonti dei dati" aggiunta |
 | 29/11/2026 | Frase "Potrei avere posizioni" nei testi del bias | Trasparenza richiesta dalle regole europee |
 | 30/11/2026 | Adottato questo manuale e la revisione domenicale | Continuità del lavoro tra le sessioni |
+| 04/12/2026 | **PRV Journal · Backtest online su app.prvjournal.com** come terzo strumento sul sito (scheda al posto di "In arrivo"); lancio con il carosello del modello "PRV Journal" in `strumenti.html` nello slot del mercoledì | Gratis e senza account come Board e Tracking; nessun costo di server; contenuto pronto per il feed |
 
 ---
 

@@ -50,7 +50,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <!-- =========================================================== ITALIANO -->
 <section lang="it">
 <h1>Privacy e cookie policy</h1>
-<p class="upd">Ultimo aggiornamento: 27 novembre 2026 (versione inglese di Board e Tracking)</p>
+<p class="upd">Ultimo aggiornamento: 4 dicembre 2026 (aggiunto PRV Journal · Backtest)</p>
 
 <div class="box">
   <strong style="color:var(--text)">In breve</strong>
@@ -58,7 +58,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
     <li>Non servono account e non chiediamo dati personali.</li>
     <li>Nessuna pubblicità, nessun cookie, nessuna profilazione, nessuna vendita di dati.</li>
     <li>Per capire quante persone visitano i siti usiamo solo <strong>statistiche anonime senza cookie</strong> (Umami).</li>
-    <li>I dati che inserisci in PRV Tracking restano <strong>nel tuo browser</strong>: non li riceviamo.</li>
+    <li>I dati che inserisci in PRV Tracking e in PRV Journal · Backtest restano <strong>nel tuo browser</strong>: non li riceviamo.</li>
     <li>L'unico servizio esterno che può usare cookie è il grafico di <strong>TradingView</strong> su PRV Board, che viene caricato <strong>solo se dai il consenso</strong>.</li>
   </ul>
 </div>
@@ -69,7 +69,8 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <ul>
   <li><strong>prvjournal.com</strong> — sito di presentazione;</li>
   <li><strong>tracking.prvjournal.com</strong> — PRV Tracking, tracker del portafoglio;</li>
-  <li><strong>board.prvjournal.com</strong> — PRV Board, analisi macro, COT e stagionalità.</li>
+  <li><strong>board.prvjournal.com</strong> — PRV Board, analisi macro, COT e stagionalità;</li>
+  <li><strong>app.prvjournal.com</strong> — PRV Journal · Backtest, journal per il backtesting (anche nella versione scaricabile da usare offline).</li>
 </ul>
 
 <h2>2. Quali dati trattiamo e perché</h2>
@@ -84,6 +85,10 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <h3>c) Dati che inserisci in PRV Tracking</h3>
 <p>In PRV Tracking, senza account, le operazioni, i titoli e le impostazioni che inserisci sono salvati <strong>solo nella memoria del tuo browser</strong> (localStorage) e non vengono inviati ai nostri server. Per mostrarti i prezzi, il browser invia al server soltanto i <strong>simboli</strong> dei titoli (per esempio “VWCE.DE”), senza quantità, importi né altri dati del portafoglio. Il server recupera poi i prezzi da Yahoo Finance a proprio nome: il tuo indirizzo IP non viene trasmesso a Yahoo.</p>
 <p>Puoi cancellare questi dati in qualsiasi momento svuotando i dati del sito dal browser. Ti consigliamo di fare ogni tanto un backup con la funzione di esportazione: se cancelli i dati del browser senza backup, non potremo recuperarli perché non li abbiamo.</p>
+
+<h3>c-bis) Dati che inserisci in PRV Journal · Backtest</h3>
+<p>Nel journal, senza account, trade, sessioni, strategie, screenshot e impostazioni sono salvati <strong>solo nel tuo browser</strong> (IndexedDB) e non vengono mai inviati ai nostri server né a terzi: il journal non usa servizi esterni per i dati. Se attivi il salvataggio automatico su file, il file di backup resta sul tuo computer, nella cartella che scegli tu.</p>
+<p>Anche qui, se cancelli i dati del browser senza un backup non potremo recuperarli, perché non li abbiamo: usa la funzione “Esporta backup” in Impostazioni.</p>
 
 <h3>d) PRV Board</h3>
 <p>PRV Board mostra dati di mercato pubblici (prezzi, dati macroeconomici, report COT della CFTC) e non tratta dati personali degli utenti, salvo i dati tecnici al punto a) e, se lo autorizzi, il grafico di TradingView (punto 4).</p>
@@ -101,7 +106,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Non effettuiamo profilazione né decisioni automatizzate e non cediamo dati a terzi per finalità di marketing.</p>
 
 <h2>3. Cookie e memoria del browser</h2>
-<p>I nostri siti <strong>non usano cookie</strong>. Usano la memoria locale del browser (localStorage e sessionStorage) solo per <strong>funzioni tecniche</strong> che hai richiesto, come ricordare il tema o i dati del tuo portafoglio. Secondo l'art. 122 del Codice Privacy e le Linee guida del Garante del 10 giugno 2021 sui cookie e altri strumenti di tracciamento, questi strumenti tecnici non richiedono il consenso.</p>
+<p>I nostri siti <strong>non usano cookie</strong>. Usano la memoria locale del browser (localStorage, sessionStorage e, per il journal, IndexedDB) solo per <strong>funzioni tecniche</strong> che hai richiesto, come ricordare il tema, i dati del tuo portafoglio o del tuo journal. Secondo l'art. 122 del Codice Privacy e le Linee guida del Garante del 10 giugno 2021 sui cookie e altri strumenti di tracciamento, questi strumenti tecnici non richiedono il consenso.</p>
 <div class="tbl"><table>
   <thead><tr><th>Nome</th><th>Sito</th><th>A cosa serve</th><th>Durata</th></tr></thead>
   <tbody>
@@ -111,6 +116,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
     <tr><td><code>pt_theme</code>, <code>pt_refresh</code>, <code>pt_bench</code></td><td>Tracking</td><td>Tema, frequenza di aggiornamento dei prezzi, indice di confronto</td><td>finché non le cancelli</td></tr>
     <tr><td><code>pt_guest</code>, <code>pt_guest_backup</code></td><td>Tracking</td><td>Il tuo portafoglio (solo nel browser) e la data dell'ultimo backup</td><td>finché non li cancelli</td></tr>
     <tr><td><code>pt_demo</code></td><td>Tracking</td><td>Dati della modalità dimostrativa</td><td>finché non li cancelli</td></tr>
+    <tr><td><code>prv-journal-backtest</code> (IndexedDB)</td><td>Journal</td><td>I tuoi trade, sessioni, strategie, screenshot e impostazioni (solo nel browser)</td><td>finché non li cancelli</td></tr>
     <tr><td><code>pt_pw</code></td><td>Tracking</td><td>Solo per il proprietario del sito: ricorda l'accesso all'area riservata</td><td>fino all'uscita o fine sessione</td></tr>
   </tbody>
 </table></div>
@@ -122,7 +128,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <h2>4. Fornitori e trasferimenti</h2>
 <ul>
-  <li><strong>Netlify, Inc.</strong> (USA) — hosting di prvjournal.com e tracking.prvjournal.com, con il servizio di quotazione di PRV Tracking.</li>
+  <li><strong>Netlify, Inc.</strong> (USA) — hosting di prvjournal.com, tracking.prvjournal.com e app.prvjournal.com, con il servizio di quotazione di PRV Tracking.</li>
   <li><strong>GitHub, Inc.</strong> (USA) — hosting di board.prvjournal.com (GitHub Pages).</li>
   <li><strong>TradingView, Inc.</strong> (USA) — grafico interattivo su PRV Board, solo con il tuo consenso.</li>
   <li><strong>Umami Software, Inc.</strong> (USA) — statistiche di visita anonime e senza cookie (punto 2.f).</li>
@@ -147,7 +153,7 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <!-- =========================================================== ENGLISH -->
 <section lang="en">
 <h1>Privacy and cookie policy</h1>
-<p class="upd">Last updated: 27 November 2026 (English version of Board and Tracking)</p>
+<p class="upd">Last updated: 4 December 2026 (added PRV Journal · Backtest)</p>
 
 <div class="box">
   <strong style="color:var(--text)">In short</strong>
@@ -155,14 +161,14 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
     <li>No accounts are needed and we do not ask for personal data.</li>
     <li>No advertising, no cookies, no profiling, no sale of data.</li>
     <li>To know how many people visit the sites we only use <strong>anonymous, cookie-free statistics</strong> (Umami).</li>
-    <li>The data you enter in PRV Tracking stays <strong>in your browser</strong>: we do not receive it.</li>
+    <li>The data you enter in PRV Tracking and PRV Journal · Backtest stays <strong>in your browser</strong>: we do not receive it.</li>
     <li>The only external service that may use cookies is the <strong>TradingView</strong> chart on PRV Board, which is loaded <strong>only with your consent</strong>.</li>
   </ul>
 </div>
 
 <h2>1. Data controller</h2>
 <p>Luca Previtali (PRV) — email: <a href="mailto:lucaprevitalibusiness@gmail.com">lucaprevitalibusiness@gmail.com</a></p>
-<p>This notice, provided under Articles 13 and 14 of Regulation (EU) 2016/679 (“GDPR”), covers <strong>prvjournal.com</strong> (presentation site), <strong>tracking.prvjournal.com</strong> (PRV Tracking, portfolio tracker) and <strong>board.prvjournal.com</strong> (PRV Board, macro, COT and seasonality analysis).</p>
+<p>This notice, provided under Articles 13 and 14 of Regulation (EU) 2016/679 (“GDPR”), covers <strong>prvjournal.com</strong> (presentation site), <strong>tracking.prvjournal.com</strong> (PRV Tracking, portfolio tracker) , <strong>board.prvjournal.com</strong> (PRV Board, macro, COT and seasonality analysis) and <strong>app.prvjournal.com</strong> (PRV Journal · Backtest, backtesting journal, including the downloadable offline version).</p>
 
 <h2>2. What data we process and why</h2>
 <h3>a) Technical browsing data</h3>
@@ -171,6 +177,8 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>To prevent excessive use of the price service, the server keeps the number of requests per IP address <strong>in memory</strong> for up to 5 minutes. It is not stored or used for anything else. <em>Legal basis:</em> legitimate interest in security and service continuity (Art. 6(1)(f) GDPR).</p>
 <h3>c) Data you enter in PRV Tracking</h3>
 <p>Without an account, your transactions, holdings and settings are stored <strong>only in your browser's storage</strong> (localStorage) and are not sent to our servers. To show prices, your browser sends the server only the <strong>ticker symbols</strong> (e.g. “VWCE.DE”), with no quantities, amounts or other portfolio data. The server then fetches prices from Yahoo Finance on its own behalf: your IP address is not passed to Yahoo. You can delete this data at any time by clearing the site data in your browser; please export a backup now and then, because we cannot recover data we never had.</p>
+<h3>c-bis) Data you enter in PRV Journal · Backtest</h3>
+<p>Without an account, your trades, sessions, strategies, screenshots and settings are stored <strong>only in your browser</strong> (IndexedDB) and are never sent to our servers or to third parties. If you turn on automatic saving to a file, the backup file stays on your computer, in the folder you choose. If you clear your browser data without a backup we cannot recover it, because we do not have it: use “Export backup” in Settings.</p>
 <h3>d) PRV Board</h3>
 <p>PRV Board displays public market data (prices, macroeconomic data, CFTC COT reports) and does not process users' personal data, apart from the technical data in a) and, if you allow it, the TradingView chart (section 4).</p>
 <h3>e) If you write to us</h3>
@@ -182,14 +190,14 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>We do not carry out profiling or automated decision-making, and we do not share data with third parties for marketing.</p>
 
 <h2>3. Cookies and browser storage</h2>
-<p>Our sites <strong>do not use cookies</strong>. They use the browser's local storage (localStorage and sessionStorage) only for <strong>technical features</strong> you request, such as remembering the theme or your portfolio data. These technical tools do not require consent. Names used: <code>prv_lang</code> (language, on all sites), <code>prv_theme</code> (Board theme), <code>prv_consent</code> (your TradingView choice), <code>pt_theme</code>, <code>pt_refresh</code>, <code>pt_bench</code> (Tracking settings), <code>pt_guest</code>, <code>pt_guest_backup</code> (your portfolio, browser only, and last backup date), <code>pt_demo</code> (demo data), <code>pt_pw</code> (site owner only: remembers access to the private area).</p>
+<p>Our sites <strong>do not use cookies</strong>. They use the browser's local storage (localStorage, sessionStorage and, for the journal, IndexedDB) only for <strong>technical features</strong> you request, such as remembering the theme, your portfolio or your journal data. These technical tools do not require consent. Names used: <code>prv_lang</code> (language, on all sites), <code>prv_theme</code> (Board theme), <code>prv_consent</code> (your TradingView choice), <code>pt_theme</code>, <code>pt_refresh</code>, <code>pt_bench</code> (Tracking settings), <code>pt_guest</code>, <code>pt_guest_backup</code> (your portfolio, browser only, and last backup date), <code>pt_demo</code> (demo data), <code>prv-journal-backtest</code> (IndexedDB: your journal trades, sessions, screenshots and settings, browser only), <code>pt_pw</code> (site owner only: remembers access to the private area).</p>
 <h3>TradingView chart (PRV Board)</h3>
 <p>The “Chart” sections of PRV Board can show an interactive chart provided by <strong>TradingView, Inc.</strong>. It is loaded <strong>only after your consent</strong>, given in the banner or with the “Load the chart” button. Once loaded, TradingView may set its own cookies and collect data under its <a href="https://www.tradingview.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>. If you decline, the rest of the Board works normally. You can withdraw consent at any time:</p>
 <p><button class="consent" type="button" data-revoke>Withdraw consent to TradingView</button><span id="consentMsgEn" role="status" style="font-size:14px;color:var(--mute);margin-left:10px"></span></p>
 
 <h2>4. Providers and transfers</h2>
 <ul>
-  <li><strong>Netlify, Inc.</strong> (USA) — hosting of prvjournal.com and tracking.prvjournal.com, including the PRV Tracking price service.</li>
+  <li><strong>Netlify, Inc.</strong> (USA) — hosting of prvjournal.com, tracking.prvjournal.com and app.prvjournal.com, including the PRV Tracking price service.</li>
   <li><strong>GitHub, Inc.</strong> (USA) — hosting of board.prvjournal.com (GitHub Pages).</li>
   <li><strong>TradingView, Inc.</strong> (USA) — interactive chart on PRV Board, only with your consent.</li>
   <li><strong>Umami Software, Inc.</strong> (USA) — anonymous, cookie-free visit statistics (section 2.f).</li>
