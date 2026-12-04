@@ -136,7 +136,10 @@ function ivoryMarble() {
 }
 function bg(ctx, k) {
   const M = STY === "ivory" ? ivoryMarble() : (marble.complete && marble.naturalWidth ? marble : null);
-  if (M) { const r = Math.max(W / M.width, H / M.height) * 1.15, w = M.width * r, h = M.height * r; ctx.drawImage(M, (W - w) / 2 - k * 60, (H - h) / 2 - k * 30, w, h); }
+  ctx.fillStyle = STY === "ivory" ? "#f4eee3" : "#0b0a09"; ctx.fillRect(0, 0, W, H);   // mai trasparente
+  // il marmo si sposta un po' da una slide all'altra, ma copre sempre tutta la slide
+  if (M) { const r = Math.max(W / M.width, H / M.height) * 1.3, w = M.width * r, h = M.height * r, cl = (v, lo) => Math.min(0, Math.max(lo, v));
+    ctx.drawImage(M, cl((W - w) / 2 + (k - 2) * 45, W - w), cl((H - h) / 2 + (k - 2) * 25, H - h), w, h); }
   else { ctx.fillStyle = STY === "ivory" ? "#f4eee3" : "#0b0a09"; ctx.fillRect(0, 0, W, H); }
   ctx.fillStyle = G.veil; ctx.fillRect(0, 0, W, H);
   const g = ctx.createRadialGradient(W / 2, H * .45, 60, W / 2, H * .45, H * .75); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, G.vig); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
