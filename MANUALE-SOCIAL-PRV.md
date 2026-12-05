@@ -49,7 +49,7 @@ Regola d'oro: **costanza > perfezione.** Un post buono pubblicato in orario vale
 |---|---|---|---|
 | **PRV Board** | board.prvjournal.com | Trader forex, indici, materie prime | Bias settimanale: dati macro, COT (CFTC) e stagionalità in un punteggio |
 | **PRV Tracking** | tracking.prvjournal.com | Chi investe con PAC ed ETF | Portafoglio con prezzi aggiornati, XIRR, TWR, drawdown, senza account |
-| **PRV Journal · Backtest** | app.prvjournal.com | Trader che fanno backtest | Journal dei trade in R: statistiche, analisi dell'edge, Monte Carlo; senza account, anche offline, 50 trade di esempio alla prima apertura |
+| **PRV Journal · Backtest** | app.prvjournal.com | Trader che fanno backtest | Journal dei trade in R: statistiche, analisi dell'edge, Monte Carlo; senza account, 50 trade di esempio alla prima apertura; solo online (nessuna versione scaricabile) |
 | **prvjournal.com** | prvjournal.com | Tutti | Vetrina del progetto e di chi c'è dietro |
 
 ### 2.2 Missione
@@ -655,6 +655,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 29/11/2026 | Fonti dati (Yahoo, Forex Factory) restano per ora | Licenze troppo costose finché è gratuito; riga "Fonti dei dati" aggiunta |
 | 29/11/2026 | Frase "Potrei avere posizioni" nei testi del bias | Trasparenza richiesta dalle regole europee |
 | 30/11/2026 | Adottato questo manuale e la revisione domenicale | Continuità del lavoro tra le sessioni |
+| 05/12/2026 | **Il journal non si scarica più**: niente versione offline pubblica, solo app.prvjournal.com | Scelta di Luca: non regalare il file a chi vuole copiare l'idea |
 | 04/12/2026 | **PRV Journal · Backtest online su app.prvjournal.com** come terzo strumento sul sito (scheda al posto di "In arrivo"); lancio con il carosello del modello "PRV Journal" in `strumenti.html` nello slot del mercoledì | Gratis e senza account come Board e Tracking; nessun costo di server; contenuto pronto per il feed |
 | 04/12/2026 | Nuovi copioni pronti: 6 lezioni in `edu.html` (N° 05–08, 13, 14) e 5 Domande in `domanda.html` (N° 05–08, con la parte 2 del backtest per il lancio del Journal); slide 3 del carosello Board corretta (COT ogni settimana, non ogni giorno); testo IG del bias ridotto a 4 emoji (§4.4) | Backlog del §10 pronto da usare; coerenza con le regole su emoji e dati |
 
