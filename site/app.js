@@ -14,7 +14,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const nf = (v, d = 2) => v == null || !isFinite(v) ? "—" : Number(v).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
 const sgn = (v) => v == null ? "—" : (v > 0 ? "+" : "") + v;
 const sgnf = (v, d = 2) => v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : "") + nf(v, d);
-const kfmt = (v) => v == null ? "—" : (v > 0 ? "+" : "") + Math.round(v).toLocaleString(LOC);
+const kfmt = (v) => v == null ? "—" : (v > 0 ? "+" : "") + Math.round(v).toLocaleString(LOC, { useGrouping: "always" });   // "always": anche 4 cifre col separatore (2.123, non 2123)
 
 /* --- tema chiaro/scuro: colori dei grafici adattati al tema attivo --- */
 const isDark = () => document.documentElement.dataset.theme === "dark";
