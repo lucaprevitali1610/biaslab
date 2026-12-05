@@ -104,7 +104,10 @@ const EN = {
   "Questo grafico è fornito da TradingView, un servizio esterno che può usare cookie propri. Lo carichiamo solo con il tuo consenso.": "This chart is provided by TradingView, an external service that may use its own cookies. We only load it with your consent.",
   "Carica il grafico": "Load the chart",
   "Il grafico TradingView si carica sul sito pubblicato. Se non compare, controlla la connessione o un eventuale blocco pubblicità.": "The TradingView chart loads on the published site. If it doesn't appear, check your connection or any ad blocker.",
-  "Lingua": "Language", "Fonti dei dati: CFTC (Commitments of Traders), FRED® della Federal Reserve Bank of St. Louis, OCSE (licenza CC BY 4.0), BIS e altre fonti pubbliche. Prezzi indicativi, possono essere in ritardo. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.": "Data sources: CFTC (Commitments of Traders), FRED® from the Federal Reserve Bank of St. Louis, OECD (CC BY 4.0 licence), BIS and other public sources. Prices are indicative and may be delayed. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.", "Il bias ogni domenica": "The bias every Sunday", "Gratis su Telegram": "Free on Telegram (in Italian)", "1A": "1Y", "2A": "2Y", "5A": "5Y",
+  "Lingua": "Language", "Fonti dei dati: CFTC (Commitments of Traders), FRED® della Federal Reserve Bank of St. Louis, OCSE (licenza CC BY 4.0), BIS e altre fonti pubbliche. Prezzi indicativi, possono essere in ritardo. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.": "Data sources: CFTC (Commitments of Traders), FRED® from the Federal Reserve Bank of St. Louis, OECD (CC BY 4.0 licence), BIS and other public sources. Prices are indicative and may be delayed. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.", "Il bias ogni domenica": "The bias every Sunday", "Gratis su Telegram": "Free on Telegram (in Italian)", "1A": "1Y", "2A": "2Y", "5A": "5Y", "3A": "3Y",
+  "← Tutto il COT": "← All COT", "Netto speculativo": "Net speculative", "Netto speculativo (managed money)": "Net speculative (managed money)", "Posizione netta per gruppo": "Net position by group",
+  "Storico settimanale": "Weekly history", "Data": "Date", "Var. sett.": "Weekly chg.", "Analisi completa →": "Full analysis →",
+  "Clicca un mercato per lo storico del posizionamento": "Click a market for its positioning history",
 };
 const MON_IT = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -127,6 +130,9 @@ const RX = [
   [/^(.+) contro (.+)$/, (m, a, b) => `${tx(a)} against ${tx(b)}`],
   [/^Mercato "(.+)" non trovato\.$/, 'Market "$1" not found.'],
   [/^(.+) · report del (.+)$/, "$1 · report of $2"],
+  [/^(\d+) report · contratti$/, "$1 reports · contracts"],
+  [/^Netto: (.+)$/, "Net: $1"],
+  [/^Netto speculativo = (.+)\. Sotto ogni gruppo: contratti long \(L\) e short \(S\)\. Fonte: CFTC, report del martedì pubblicato il venerdì\.$/, "Net speculative = $1. Under each group: long (L) and short (S) contracts. Source: CFTC, Tuesday data published on Friday."],
   [/^min 52s (.+)$/, "52w low $1"], [/^max 52s (.+)$/, "52w high $1"],
   [/^Nessun contratto CFTC per (.+)$/, "No CFTC contract for $1"],
   [/^Dal (.+) al (.+)$/, "From $1 to $2"],

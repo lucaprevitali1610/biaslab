@@ -216,8 +216,9 @@ async function load() {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || "board";
   charts.clear(); closeDrawer();
-  $$("#nav a").forEach((a) => a.classList.toggle("on", h === a.dataset.r || (h.startsWith("pair-") && a.dataset.r === "board")));
+  $$("#nav a").forEach((a) => a.classList.toggle("on", h === a.dataset.r || (h.startsWith("pair-") && a.dataset.r === "board") || (h.startsWith("cot-") && a.dataset.r === "cot")));
   if (h.startsWith("pair-")) renderPair(h.slice(5).toUpperCase());
+  else if (h.startsWith("cot-")) renderCotDetail(h.slice(4).toUpperCase());
   else if (h === "cot") renderCot();
   else if (h === "grafico") renderChartPage();
   else renderBoard();
@@ -741,7 +742,7 @@ function dateSel(p) {
 
 /* ====================================================================== COT page */
 function renderCot() {
-  const groups = [["Valute", S.meta.currencies.map((c) => ({ code: S.meta.cot_currency[c], label: `${flag(c)}${c}`, go: null }))],
+  const groups = [["Valute", S.meta.currencies.map((c) => ({ code: S.meta.cot_currency[c], label: `${flag(c)}${c}`, go: c }))],
     ["Indici", S.meta.groups.index.map((id) => ({ code: S.board.instruments[id].cot_code, label: esc(S.board.instruments[id].name), go: id }))],
     ["Materie prime", S.meta.groups.commodity.map((id) => ({ code: S.board.instruments[id].cot_code, label: esc(S.board.instruments[id].name), go: id }))]];
   let h = `<div class="hero"><div><h1>Posizionamento COT</h1><div class="sub">Commitments of Traders della CFTC: posizione netta degli speculatori</div></div><div class="chipd">Report settimanale, dati al martedì</div></div>`;
@@ -751,11 +752,54 @@ function renderCot() {
       const c = x.code && S.cot[x.code];
       if (!c || !c.score) { h += `<tr><td><b>${x.label}</b></td><td class="muted" colspan="7">non disponibile</td></tr>`; return; }
       const s = c.score;
-      h += `<tr ${x.go ? `style="cursor:pointer" onclick="location.hash='pair-${x.go}'"` : ""}><td><b>${x.label}</b></td><td class="muted">${esc(c.name)}</td><td class="num ${s.net >= 0 ? "up" : "dn"}">${kfmt(s.net)}</td><td class="num">${kfmt(s.chg_1w)}</td><td class="num">${kfmt(s.chg_4w)}</td><td><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="pct"><i style="width:${s.pctile}%"></i></div><span class="num" style="width:34px">${s.pctile}°</span></div></td><td style="width:150px">${sparkW(c.net_spec.slice(-52), 30)}</td><td>${dot(s.score)}</td></tr>`;
+      h += `<tr ${x.go ? `style="cursor:pointer" title="Storico del posizionamento" onclick="location.hash='cot-${x.go}'"` : ""}><td><b>${x.label}</b></td><td class="muted">${esc(c.name)}</td><td class="num ${s.net >= 0 ? "up" : "dn"}">${kfmt(s.net)}</td><td class="num">${kfmt(s.chg_1w)}</td><td class="num">${kfmt(s.chg_4w)}</td><td><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="pct"><i style="width:${s.pctile}%"></i></div><span class="num" style="width:34px">${s.pctile}°</span></div></td><td style="width:150px">${sparkW(c.net_spec.slice(-52), 30)}</td><td>${dot(s.score)}</td></tr>`;
     });
-    h += `</tbody></table></div></div>`;
+    h += `</tbody></table></div><div class="legend"><span>Clicca un mercato per lo storico del posizionamento</span></div></div>`;
   });
   $("#app").innerHTML = h;
+}
+
+/* --------------------------------------------- COT: storico di un mercato (#cot-EUR, #cot-XAU…) */
+const COT_RANGES = [[13, "3M"], [26, "6M"], [52, "1A"], [156, "3A"]];
+let cotRange = 26;
+function cotTarget(key) {
+  if (S.meta.cot_currency[key]) return { code: S.meta.cot_currency[key], title: `${flag(key)}${key}`, pair: null };
+  const r = S.board.instruments[key];
+  return r && r.cot_code ? { code: r.cot_code, title: esc(r.name), pair: key } : null;
+}
+function renderCotDetail(key) {
+  const t = cotTarget(key), c = t && S.cot[t.code];
+  const back = `<a href="#cot" class="muted" style="font-size:13px;text-decoration:none">← Tutto il COT</a>`;
+  if (!c || !c.score) { $("#app").innerHTML = `${back}<div class="card mt"><div class="empty">Dati COT non disponibili per questo mercato</div></div>`; return; }
+  const s = c.score, n = Math.min(cotRange, c.d.length), from = c.d.length - n, sl = (a) => a.slice(from);
+  const nets = c.groups.map((g, i) => c.long[i].map((L, k) => L == null || c.short[i][k] == null ? null : L - c.short[i][k]));
+  const COL = ["#c2a35a", "#2e6ae6", "#16a34a", "#8b8fa3"];
+  const spec = c.groups[0] === "Asset manager" ? "asset manager + leveraged funds" : "managed money";
+  const series = [{ name: spec === "managed money" ? "Netto speculativo (managed money)" : "Netto speculativo", values: sl(c.net_spec), color: COL[0], area: true, fmt: kfmt },
+    ...c.groups.map((g, i) => ({ name: g, values: sl(nets[i]), color: COL[i + 1], fmt: kfmt })).filter((x, i) => spec !== "managed money" || i > 0)];   // materie prime: il netto speculativo è già il managed money
+  const rows = [];
+  for (let k = c.d.length - 1; k >= from; k--) {
+    const v = c.net_spec[k], p = k ? c.net_spec[k - 1] : null, wk = v != null && p != null ? v - p : null;
+    rows.push(`<tr><td>${fmtDate(c.d[k])}</td><td class="num ${v >= 0 ? "up" : "dn"}"><b>${kfmt(v)}</b></td><td class="num ${wk == null ? "" : wk >= 0 ? "up" : "dn"}">${kfmt(wk)}</td>${c.groups.map((g, i) => `<td class="num">${kfmt(nets[i][k])}<div class="muted" style="font-size:11px">${nf(c.long[i][k], 0)} L · ${nf(c.short[i][k], 0)} S</div></td>`).join("")}<td class="num">${nf(c.oi[k], 0)}</td></tr>`);
+  }
+  const yF = (v) => Math.abs(v) >= 1000 ? Math.round(v / 1000) + "k" : String(Math.round(v));
+  $("#app").innerHTML = `${back}
+    <div class="hero" style="margin-top:8px"><div><h1 style="display:flex;align-items:center">${t.title}</h1><div class="sub">${esc(c.name)} · report del ${fmtDate(s.date)}</div></div>${t.pair ? `<a class="chipd" href="#pair-${t.pair}" style="text-decoration:none">Analisi completa →</a>` : `<div class="chipd">Netto: ${spec}</div>`}</div>
+    <div class="card"><div class="cot-stats" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <div><div class="l">Netto speculativo</div><div class="v ${s.net >= 0 ? "up" : "dn"}">${kfmt(s.net)}</div></div>
+      <div><div class="l">Questa settimana</div><div class="v">${kfmt(s.chg_1w)}</div></div>
+      <div><div class="l">4 settimane</div><div class="v">${kfmt(s.chg_4w)}</div></div>
+      <div><div class="l">Percentile 3 anni</div><div class="v">${s.pctile}°</div></div>
+      <div><div class="l">Score</div><div class="v">${dot(s.score)}</div></div></div></div>
+    <div class="card mt"><div class="card-h"><h2>Posizione netta per gruppo</h2><div class="seg" id="cot-rng">${COT_RANGES.map(([w, l]) => `<button data-w="${w}" class="${w === cotRange ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div id="cot-ch"></div>
+      <div class="legend">${series.map((x) => `<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;border-radius:2px;background:${TC(x.color)}"></span>${esc(x.name)}</span>`).join("")}</div></div>
+    <div class="card mt"><div class="card-h"><h2>Storico settimanale</h2><span class="hint">${n} report · contratti</span></div>
+      <div class="tbl-wrap"><table class="list"><thead><tr><th>Data</th><th>Netto speculativo</th><th>Var. sett.</th>${c.groups.map((g) => `<th>${esc(g)}</th>`).join("")}<th>Open interest</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+      <div class="legend"><span>Netto speculativo = ${spec}. Sotto ogni gruppo: contratti long (L) e short (S). Fonte: CFTC, report del martedì pubblicato il venerdì.</span></div></div>`;
+  lineChart($("#cot-ch"), { n, x: sl(c.d).map(fmtDate), ticks: dateTicks(sl(c.d)), height: 300, zero: true, series, yFmt: yF });
+  $$("#cot-rng button").forEach((b) => b.onclick = () => { cotRange = +b.dataset.w; renderCotDetail(key); });
+  trk("cot-storico", { id: key });
 }
 
 /* ====================================================================== TradingView */
