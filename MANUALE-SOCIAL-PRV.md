@@ -210,9 +210,36 @@ Copertine pronte in `evidenza.html` (marmo, simbolo oro): **Bias, Domande, Chi s
 | Ko-fi | [ko-fi.com/Y6O12B6J34](https://ko-fi.com/Y6O12B6J34) |
 | Email | lucaprevitalibusiness@gmail.com |
 
-### 6.2 Bio
-- **TikTok:** "📊 Ogni domenica: dove punta il mercato / Macro e COT spiegati semplici"
-- **Instagram:** "📊 Ogni domenica: dove punta il mercato / 🏛 Macro e COT spiegati semplici / 🛠 Strumenti gratuiti per trader e investitori 👇" · Nome: "PRV | Trading & Forex" · Link: prvjournal.com
+### 6.2 Bio (aggiornata il 07/12/2026)
+**Instagram**
+- Nome: `Luca PRV | Trading & Forex` · Categoria: "Creatore digitale"
+- Bio (142/150):
+  ```
+  📊 Il bias del forex ogni domenica
+  🏛 Macro, COT e backtest spiegati semplici
+  🛠 Board, tracker e journal gratuiti
+  📬 Il bias gratis su Telegram 👇
+  ```
+- Link, in quest'ordine (il primo è quello visibile):
+  1. `https://t.me/prvbias` · "📬 Il bias ogni domenica (gratis)"
+  2. `https://prvjournal.com/?ref=ig-bio` · "🛠 Tutti gli strumenti"
+  3. `https://app.prvjournal.com/?ref=ig-bio` · "📓 Journal di backtest"
+  4. `https://board.prvjournal.com/?ref=ig-bio` · "📊 PRV Board"
+
+**TikTok**
+- Nome: `Luca PRV | Trading & Forex`
+- Bio (64/80): `📊 Il bias del forex ogni domenica` / `Macro, COT e backtest semplici` (link cliccabile solo con account aziendale e ~1.000 follower)
+
+**X** · Bio (148/160): `Trader e investitore. 📊 Il bias del forex ogni domenica · Macro e COT spiegati semplici · Strumenti gratuiti: board, tracker e journal di backtest 👇` · Sito: `prvjournal.com/?ref=x`
+
+**Telegram** · Nome: `PRV · Il bias della domenica` · Descrizione:
+```
+📊 Ogni domenica sera: dove punta il mercato la settimana che arriva. Forza delle valute, macro, COT e stagionalità in un messaggio.
+
+Gratis, niente spam. Strumenti: prvjournal.com
+
+⚠️ Contenuto informativo, non è un consiglio finanziario.
+```
 
 ### 6.3 Generatori (board.prvjournal.com, barra di navigazione in alto)
 | Pagina | Cosa crea |
@@ -655,6 +682,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 29/11/2026 | Fonti dati (Yahoo, Forex Factory) restano per ora | Licenze troppo costose finché è gratuito; riga "Fonti dei dati" aggiunta |
 | 29/11/2026 | Frase "Potrei avere posizioni" nei testi del bias | Trasparenza richiesta dalle regole europee |
 | 30/11/2026 | Adottato questo manuale e la revisione domenicale | Continuità del lavoro tra le sessioni |
+| 07/12/2026 | **Nuova bio su tutti i profili; Telegram primo link su Instagram**; ogni domenica storia con adesivo link a t.me/prvbias subito dopo il bias, poi in evidenza "Bias" | Revisione 30/11–6/12: 590 visualizzazioni, 21 visite al profilo, 1 tocco sul link, 0 iscritti Telegram: il problema è il passaggio dal profilo agli strumenti |
 | 05/12/2026 | **Il journal non si scarica più**: niente versione offline pubblica, solo app.prvjournal.com | Scelta di Luca: non regalare il file a chi vuole copiare l'idea |
 | 04/12/2026 | **PRV Journal · Backtest online su app.prvjournal.com** come terzo strumento sul sito (scheda al posto di "In arrivo"); lancio con il carosello del modello "PRV Journal" in `strumenti.html` nello slot del mercoledì | Gratis e senza account come Board e Tracking; nessun costo di server; contenuto pronto per il feed |
 | 04/12/2026 | Nuovi copioni pronti: 6 lezioni in `edu.html` (N° 05–08, 13, 14) e 5 Domande in `domanda.html` (N° 05–08, con la parte 2 del backtest per il lancio del Journal); slide 3 del carosello Board corretta (COT ogni settimana, non ogni giorno); testo IG del bias ridotto a 4 emoji (§4.4) | Backlog del §10 pronto da usare; coerenza con le regole su emoji e dati |
