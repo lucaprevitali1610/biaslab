@@ -61,6 +61,9 @@
           <canvas id="covPrev" width="1080" height="1920" style="width:96px;height:auto;border-radius:8px;border:1px solid var(--line)" aria-label="Anteprima copertina"></canvas>
           <div style="flex:1">
             <label class="note" style="display:block;margin-bottom:6px">Numero della settimana (serie) <input id="epNum" type="number" min="1" style="width:70px;margin-left:6px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px"></label>
+            <label class="note" style="display:block;margin-bottom:6px">Copertina <select id="covStyle" style="margin-left:6px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px"><option value="theme">Dato della settimana</option><option value="classic">Classica</option></select></label>
+            <label class="note" style="display:block;margin-bottom:4px">Titolo, riga 1 <input id="covT1" style="width:100%;margin-top:3px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px"></label>
+            <label class="note" style="display:block;margin-bottom:8px">Titolo, riga 2 (corsivo oro) <input id="covT2" style="width:100%;margin-top:3px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px"></label>
             <button class="btn ghost" id="covDl" style="width:100%">Scarica copertina Reel</button>
           </div>
         </div>
@@ -109,14 +112,38 @@ function weekOf(asOf) {
 function shortDate(s) { if (!s) return ""; const d = new Date(s + "T12:00:00Z"); return `${d.getUTCDate()} ${MESI[d.getUTCMonth()].slice(0, 3)}`; }
 async function loadData() {
   const [board, meta] = await Promise.all([fetch("data/board.json", { cache: "no-cache" }).then((r) => r.json()), fetch("data/meta.json", { cache: "no-cache" }).then((r) => r.json())]);
-  const strength = meta.currencies.map((c) => { const r = board.currencies[c]; return { c, v: r.total + (r.cot ? r.cot.score : 0), cot: r.cot ? r.cot.score : 0 }; }).sort((a, b) => b.v - a.v);
+  const strength = meta.currencies.map((c) => { const r = board.currencies[c]; return { c, v: r.total + (r.cot ? r.cot.score : 0), cot: r.cot ? r.cot.score : 0, cot4: r.cot ? r.cot.chg_4w || 0 : 0 }; }).sort((a, b) => b.v - a.v);
   const fx = [...meta.groups.major, ...meta.groups.cross].map((id) => ({ id, ...board.instruments[id] }));
   const bulls = fx.filter((x) => x.total > 0).sort((a, b) => b.total / b.max - a.total / a.max).slice(0, 3);
   const bears = fx.filter((x) => x.total < 0).sort((a, b) => a.total / a.max - b.total / b.max).slice(0, 3);
   const others = [...meta.groups.index, ...meta.groups.commodity].map((id) => ({ id, ...board.instruments[id] })).filter((x) => x.total !== 0)
     .sort((a, b) => Math.abs(b.total / b.max) - Math.abs(a.total / a.max)).slice(0, 4);
   const cotDate = (Object.values(board.currencies).find((r) => r.cot && r.cot.date) || {}).cot?.date;
-  return { demo: !!board.demo, asOf: board.as_of, week: weekOf(board.as_of), strength, bulls, bears, others, cotDate };
+  const d = { demo: !!board.demo, asOf: board.as_of, week: weekOf(board.as_of), strength, bulls, bears, others, cotDate };
+  d.theme = themeOf(d);
+  return d;
+}
+/* tema della settimana: la valuta che compare in più setup (come forte o come debole); altrimenti la più estrema */
+const CCY_IT = { USD: "Il dollaro", EUR: "L'euro", GBP: "La sterlina", JPY: "Lo yen", CHF: "Il franco svizzero", CAD: "Il dollaro canadese", AUD: "Il dollaro australiano", NZD: "Il dollaro neozelandese" };
+function themeOf(d) {
+  const cnt = {};
+  const add = (c, dir) => { const k = c + dir; cnt[k] = (cnt[k] || 0) + 1; };
+  d.bulls.forEach((x) => { add(x.base, "+"); add(x.quote, "-"); });
+  d.bears.filter((x) => x.bias !== "Neutrale").forEach((x) => { add(x.base, "-"); add(x.quote, "+"); });
+  const v = (c) => (d.strength.find((x) => x.c === c) || { v: 0 }).v;
+  let best = Object.entries(cnt).sort((a, b) => b[1] - a[1] || Math.abs(v(b[0].slice(0, 3))) - Math.abs(v(a[0].slice(0, 3))))[0];
+  let c, weak;
+  if (best && best[1] >= 2) { c = best[0].slice(0, 3); weak = best[0][3] === "-"; }
+  else { const hi = d.strength[0], lo = d.strength[d.strength.length - 1]; weak = Math.abs(lo.v) > Math.abs(hi.v); c = weak ? lo.c : hi.c; }
+  const r = d.strength.find((x) => x.c === c) || {};
+  return { c, weak, t1: CCY_IT[c] || c, t2: weak ? "perde forza" : "prende forza", cot4: r.cot4 || 0 };
+}
+const coverT = () => ({ t1: ($("#covT1") && $("#covT1").value.trim()) || D.theme.t1, t2: ($("#covT2") && $("#covT2").value.trim()) || D.theme.t2 });
+const bearsNeutral = () => !D.bears.length || D.bears.every((x) => x.bias === "Neutrale");
+function cotLine() {   // frase sul COT del tema, solo se il movimento a 4 settimane è netto e va nella stessa direzione
+  const t = D.theme, n = Math.abs(t.cot4);
+  if (n < 10000 || (t.weak ? t.cot4 > 0 : t.cot4 < 0)) return "";
+  return `In 4 settimane il posizionamento netto degli speculatori è ${t.cot4 < 0 ? "sceso" : "salito"} di circa ${Math.round(n / 1000).toLocaleString("it-IT")}.000 contratti (COT).`;
 }
 
 /* ---------------------------------------------------------------- disegno */
@@ -296,7 +323,44 @@ function title(ctx, W, y, a, b) {   // titolo serif: prima parola normale, secon
   ctx.font = `italic 500 74px ${SERIF}`; ctx.fillStyle = goldGrad(ctx, x + wa, x + wa + wb); ctx.fillText(b, x + wa, y);
 }
 
+/* copertina con il dato della settimana: titolo che cambia + classifica delle 8 valute (segno riconoscibile della serie) */
+function fitSerif(ctx, s, size, maxW, italic) { let fs = size; do { ctx.font = `${italic ? "italic " : ""}500 ${fs}px ${SERIF}`; fs -= 4; } while (ctx.measureText(s).width > maxW && fs > 40); return fs + 4; }
+function themeCover(ctx, W, L) {
+  const T = coverT(), ep = +($("#epNum") && $("#epNum").value) || defaultEp();
+  // la valuta evidenziata segue il titolo: se lo riscrivi con un'altra valuta, si evidenzia quella
+  const named = Object.entries(CCY_IT).sort((x, y) => y[1].length - x[1].length).find(([c, n]) => T.t1.toLowerCase().includes(n.toLowerCase().replace(/^(il|la|lo|l')\s?/, "")));
+  const th = named ? { c: named[0], weak: ((D.strength.find((x) => x.c === named[0]) || {}).v || 0) < 0 } : D.theme;
+  spaced(ctx, `BIAS DELLA SETTIMANA  ·  N° ${String(ep).padStart(2, "0")}`, W / 2, L.lab, `600 ${L.labS}px ${SANS}`, G.gold, 7, "center");
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  fitSerif(ctx, T.t1, L.ts, W - 180, false); ctx.fillStyle = G.ink; ctx.fillText(T.t1, W / 2, L.t1);
+  fitSerif(ctx, T.t2, L.ts * 1.04, W - 180, true); const w2 = ctx.measureText(T.t2).width;
+  ctx.fillStyle = goldGrad(ctx, W / 2 - w2 / 2, W / 2 + w2 / 2); ctx.fillText(T.t2, W / 2, L.t2);
+  // classifica delle valute
+  const x0 = 150, x1 = W - 150, tr0 = x0 + 110, tr1 = x1 - 90, mid = (tr0 + tr1) / 2, half = (tr1 - tr0) / 2;
+  const mx = Math.max(1, ...D.strength.map((r) => Math.abs(r.v)));
+  ctx.fillStyle = "rgba(214,191,134,.32)"; ctx.fillRect(mid - .75, L.bars - L.rh * .55, 1.5, L.rh * D.strength.length + L.rh * .1);
+  D.strength.forEach((r, i) => {
+    const y = L.bars + i * L.rh, hl = r.c === th.c;
+    if (hl) { ctx.fillStyle = th.weak ? "rgba(168,115,95,.16)" : "rgba(214,191,134,.12)"; rr(ctx, x0 - 18, y - L.rh / 2 + 4, x1 - x0 + 36, L.rh - 8, 14); ctx.fill(); }
+    const col = hl ? (th.weak ? "#e3a58c" : G.goldHi) : G.ink;
+    ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.font = `600 ${L.cs}px ${SANS}`; ctx.fillStyle = col; ctx.fillText(r.c, x0, y);
+    const w = Math.abs(r.v) / mx * half;
+    if (w > 0) {
+      const g = r.v > 0 ? ctx.createLinearGradient(mid, 0, mid + w, 0) : ctx.createLinearGradient(mid - w, 0, mid, 0);
+      if (r.v > 0) { g.addColorStop(0, G.goldLo); g.addColorStop(1, G.goldHi); } else { g.addColorStop(0, G.down); g.addColorStop(1, "#5e4232"); }
+      ctx.fillStyle = g; rr(ctx, r.v > 0 ? mid : mid - w, y - L.bh / 2, w, L.bh, L.bh / 2); ctx.fill();
+    }
+    ctx.textAlign = "right"; ctx.font = `600 ${L.cs}px ${SANS}`; ctx.fillStyle = hl ? col : G.soft; ctx.fillText(sg(r.v), x1, y);
+  });
+  spaced(ctx, D.week.label.toUpperCase(), W / 2, L.date, `600 ${L.ds}px ${SANS}`, G.ink, 7, "center");
+  spaced(ctx, L.sub, W / 2, L.date + L.ds * 1.9, `500 ${Math.round(L.ds * .72)}px ${SANS}`, G.mute, 6, "center");
+}
 function slideCover(ctx, W, H) {
+  if ($("#covStyle") && $("#covStyle").value === "classic") return slideCoverClassic(ctx, W, H);
+  slideBg(ctx, W, H, .5); slideFrame(ctx, W, H);
+  themeCover(ctx, W, { lab: 236, labS: 20, ts: 104, t1: 372, t2: 482, bars: 590, rh: 58, bh: 15, cs: 27, date: 1110, ds: 28, sub: "MACRO  ·  COT  ·  STAGIONALITÀ  ·  SCORRI  →" });
+}
+function slideCoverClassic(ctx, W, H) {
   slideBg(ctx, W, H, .35);
   slideFrame(ctx, W, H);
   spaced(ctx, "LA SETTIMANA CHE ARRIVA", W / 2, 470, `500 22px ${SANS}`, G.gold, 7, "center");
@@ -335,7 +399,7 @@ function slideSetups(ctx, W, H, bull) {
   slideBg(ctx, W, H, .58);
   slideFrame(ctx, W, H);
   title(ctx, W, 280, "Setup", bull ? "rialzisti" : "ribassisti");
-  spaced(ctx, bull ? "▲  I PIÙ FORTI DELLA SETTIMANA" : "▼  I PIÙ DEBOLI DELLA SETTIMANA", W / 2, 336, `400 19px ${SANS}`, bull ? G.gold : G.down, 4, "center");
+  spaced(ctx, bull ? "▲  I PIÙ FORTI DELLA SETTIMANA" : bearsNeutral() ? "NESSUN SETUP NETTO  ·  I PIÙ VICINI" : "▼  I PIÙ DEBOLI DELLA SETTIMANA", W / 2, 336, `400 19px ${SANS}`, bull ? G.gold : G.down, 4, "center");
   const list = bull ? D.bulls : D.bears, top = 430, rh = 230, x0 = 150, x1 = W - 150;
   if (!list.length) { ctx.textAlign = "center"; ctx.font = `italic 400 40px ${SERIF}`; ctx.fillStyle = G.soft; ctx.fillText("Nessun setup netto questa settimana", W / 2, 640); return; }
   list.forEach((it, i) => {
@@ -383,6 +447,14 @@ function drawBiasCover(ctx) {
   const W = 1080, H = 1920, keep = slide; slide = 0;
   ctx.clearRect(0, 0, W, H); slideBg(ctx, W, H, .42); slide = keep;
   const ep = +$("#epNum").value || defaultEp();
+  if (!$("#covStyle") || $("#covStyle").value !== "classic") {
+    ctx.fillStyle = "rgba(6,6,7,.15)"; ctx.fillRect(0, 0, W, H);
+    spaced(ctx, "PRV TRADING CLUB", W / 2, 330, `500 24px ${SANS}`, G.gold, 7, "center");
+    themeCover(ctx, W, { lab: 420, labS: 24, ts: 124, t1: 580, t2: 712, bars: 840, rh: 64, bh: 16, cs: 30, date: 1420, ds: 32, sub: "MACRO  ·  COT  ·  STAGIONALITÀ" });
+    if (prvLogo.complete && prvLogo.naturalWidth) { const lw = 96, lh = lw * prvLogo.naturalHeight / prvLogo.naturalWidth; ctx.drawImage(prvLogo, (W - lw) / 2, 1540, lw, lh); }
+    if (D.demo) { ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 8); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `800 ${Math.round(W / 9)}px Sora`; ctx.fillStyle = "rgba(240,86,74,.3)"; ctx.fillText("DATI DIMOSTRATIVI", 0, 0); ctx.restore(); }
+    return;
+  }
   spaced(ctx, "PRV TRADING CLUB", W / 2, 330, `500 24px ${SANS}`, G.gold, 7, "center");
   spaced(ctx, "BIAS DELLA SETTIMANA", W / 2, 620, `500 30px ${SANS}`, G.gold, 9, "center");
   const m = D.week.label.match(/^(\d+)\s*[–-]\s*(\d+)\s+(\S+)\s+(\d{4})$/);    // es. "23–27 novembre 2026"
@@ -643,14 +715,20 @@ let net = "ig";
 function caption() {
   const st = D.strength, top3 = st.slice(0, 3), low3 = st.slice(-3).reverse();
   const L = (list, n = 3) => list.slice(0, n).map((x) => `${x.name} ${sg(x.total)}`).join(" · ") || "—";
+  const T = coverT(), neu = bearsNeutral(), cl = cotLine();
+  const themeShort = `${T.t1.replace(/^(Il|La|Lo|L')\s?/, "").toLowerCase()} ${T.t2.replace("perde forza", "debole").replace("prende forza", "forte")}${cl ? " (COT)" : ""}`;
+  const bearX = neu ? "▼ Ribassiste: nessun setup chiaro" : `▼ Ribassiste: ${L(D.bears, 2)}`;
+  const minBear = D.bears.length ? sg(D.bears[0].total) : "0";
   if (net === "x") {
     // X: massimo 280 caratteri (i link contano 23), poche emoji, 1-2 hashtag
     const head = `Bias forex della settimana (${D.week.label})`;
     const tries = [
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
-       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "📬 Ogni domenica: t.me/prvbias", "", "Non è consulenza, potrei avere posizioni. #forex"],
+       `▲ Rialziste: ${L(D.bulls, 2)}`, bearX, `Tema: ${themeShort}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "📬 Ogni domenica: t.me/prvbias", "", "Non è consulenza, potrei avere posizioni. #forex"],
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
-       `▲ Rialziste: ${L(D.bulls, 2)}`, `▼ Ribassiste: ${L(D.bears, 2)}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è consulenza, potrei avere posizioni. #forex"],
+       `▲ Rialziste: ${L(D.bulls, 2)}`, bearX, `Tema: ${themeShort}`, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è consulenza, potrei avere posizioni. #forex"],
+      [head, "", `Forti: ${top3.map((x) => x.c).join(", ")}`, `Deboli: ${low3.map((x) => x.c).join(", ")}`, "",
+       `▲ Rialziste: ${L(D.bulls, 2)}`, bearX, "", "Macro + COT + stagionalità, gratis:", "board.prvjournal.com", "", "Non è consulenza, potrei avere posizioni. #forex"],
       [head, "", `Forti: ${top3.map((x) => x.c).join(", ")} · Deboli: ${low3.map((x) => x.c).join(", ")}`,
        `▲ ${L(D.bulls, 1)} · ▼ ${L(D.bears, 1)}`, "", "board.prvjournal.com #forex", "Non è consulenza, potrei avere posizioni."],
     ];
@@ -666,7 +744,9 @@ function caption() {
       ``,
       `🟢 *Setup rialzisti*`, ...D.bulls.map((x) => `• ${x.name}  ${sg(x.total)}/${x.max} · ${x.bias}`),
       ``,
-      `🔴 *Setup ribassisti*`, ...D.bears.map((x) => `• ${x.name}  ${sg(x.total)}/${x.max} · ${x.bias}`),
+      neu ? `⚪ *Lato ribassista: nessun setup chiaro*` : `🔴 *Setup ribassisti*`, ...D.bears.map((x) => `• ${x.name}  ${sg(x.total)}/${x.max} · ${x.bias}`),
+      ``,
+      `*Il tema:* ${T.t1.toLowerCase()} ${T.t2}.${cl ? " " + cl : ""}`,
       ``,
       `Macro, COT (CFTC) e stagionalità in un punteggio. Analisi completa e gratuita: board.prvjournal.com`,
       ``,
@@ -682,7 +762,9 @@ function caption() {
     `Valute più deboli: ${low3.map((x) => `${x.c} (${sg(x.v)})`).join(", ")}`,
     ``,
     `🟢 Setup rialzisti: ${L(D.bulls)}`,
-    `🔴 Setup ribassisti: ${L(D.bears)}`,
+    neu ? `🔴 Lato ribassista: nessun setup chiaro (il minimo è ${minBear}, neutrale)` : `🔴 Setup ribassisti: ${L(D.bears)}`,
+    ``,
+    `Il tema: ${T.t1.toLowerCase()} ${T.t2}.${cl ? " " + cl : ""}`,
     ``,
     `Punteggio calcolato su dati macro, posizionamento COT (CFTC) e stagionalità.`,
     `Analisi completa e gratuita: link in bio (board.prvjournal.com)`,
@@ -707,7 +789,8 @@ $("#net").onclick = (e) => { const b = e.target.closest("button"); if (!b) retur
 $("#cap").addEventListener("input", () => { const n = net === "x" ? xLen($("#cap").value) : [...$("#cap").value].length; if (net === "x") $("#count").textContent = `${n}/280 caratteri (limite di X)` + (n > 280 ? " — troppo lungo" : ""); });
 $("#sty").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; theme = b.dataset.t; C = THEMES[theme]; document.querySelectorAll("#sty button").forEach((x) => x.classList.toggle("on", x === b)); draw(); };
 $("#fmt").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; fmt = b.dataset.f; document.querySelectorAll("#fmt button").forEach((x) => x.classList.toggle("on", x === b)); draw(); const want = fmt === "x" ? "x" : "ig"; if ((want === "x") !== (net === "x")) document.querySelector(`#net [data-n=${want}]`).click(); };
-$("#epNum").addEventListener("input", refreshCover);
+$("#epNum").addEventListener("input", () => { refreshCover(); if (fmt === "carousel") draw(); });
+["#covT1", "#covT2", "#covStyle"].forEach((q) => $(q).addEventListener("input", () => { refreshCover(); if (fmt === "carousel") draw(); showCaption(); }));
 $("#covDl").onclick = () => { const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; drawBiasCover(c.getContext("2d"));
   c.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `copertina-bias-n${$("#epNum").value || defaultEp()}-${D.week.iso}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }, "image/png"); };
 $("#dl").onclick = () => fmt === "video" ? recordVideo() : fmt === "carousel" ? downloadCarousel() : $("#cv").toBlob((blob) => {
@@ -726,8 +809,9 @@ $("#copy").onclick = async () => {
     $("#sub").textContent = `Dati al ${shortDate(D.asOf)} · settimana ${D.week.label}`;
     if (D.demo) $("#warn").innerHTML = `<div class="warn"><b>Attenzione:</b> il Board sta usando dati dimostrativi. L'immagine riporta la scritta "DATI DIMOSTRATIVI": non pubblicarla finché la pipeline non scarica i dati reali.</div>`;
     await Promise.all([prvLogo, marbleImg].map((im) => new Promise((r) => (im.complete ? r() : (im.onload = im.onerror = r)))));
-    showCaption();
-    $("#epNum").value = defaultEp(); refreshCover();
+    $("#covT1").value = D.theme.t1; $("#covT2").value = D.theme.t2;
+    $("#epNum").value = defaultEp();
+    showCaption(); refreshCover();
     draw();
   } catch (e) { $("#sub").textContent = "Impossibile leggere i dati del Board: " + e.message; }
 })();

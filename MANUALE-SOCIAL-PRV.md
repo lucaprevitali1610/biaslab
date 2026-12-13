@@ -181,7 +181,7 @@ Logo PRV oro (`prv-logo.svg`). Su sfondo scuro o avorio, mai deformato, mai su f
 ### 5.5 Copertine per serie
 | Serie | Etichetta | Titolo | Stile |
 |---|---|---|---|
-| Bias | "LA SETTIMANA CHE ARRIVA" / "BIAS DELLA SETTIMANA" | "Dove punta il mercato?" + date | Scuro, sempre |
+| Bias | "BIAS DELLA SETTIMANA · N° XX" | **Il dato della settimana** (es. "Lo yen *perde forza*", proposto in automatico, modificabile) + classifica delle 8 valute a barre d'oro + date | Scuro, sempre |
 | La Domanda | "PRV · LA DOMANDA · N° XX" | Titolo breve con parola in oro corsivo | Scuro o avorio |
 | PRV Academy | "PRV ACADEMY · LEZIONE N° XX" | Parola chiave grande in oro | Scuro o avorio |
 
@@ -682,6 +682,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 | 29/11/2026 | Fonti dati (Yahoo, Forex Factory) restano per ora | Licenze troppo costose finché è gratuito; riga "Fonti dei dati" aggiunta |
 | 29/11/2026 | Frase "Potrei avere posizioni" nei testi del bias | Trasparenza richiesta dalle regole europee |
 | 30/11/2026 | Adottato questo manuale e la revisione domenicale | Continuità del lavoro tra le sessioni |
+| 13/12/2026 | **Nuova copertina del bias: il dato della settimana** (titolo che cambia ogni domenica + classifica delle valute a barre, numero della serie); la classica resta selezionabile nel generatore. Se i setup ribassisti sono tutti neutrali, i testi dicono "nessun setup chiaro" | La copertina uguale ogni settimana non incuriosiva nel feed; le barre sono il segno riconoscibile della serie |
 | 07/12/2026 | **Nuova bio su tutti i profili; Telegram primo link su Instagram**; ogni domenica storia con adesivo link a t.me/prvbias subito dopo il bias, poi in evidenza "Bias" | Revisione 30/11–6/12: 590 visualizzazioni, 21 visite al profilo, 1 tocco sul link, 0 iscritti Telegram: il problema è il passaggio dal profilo agli strumenti |
 | 05/12/2026 | **Il journal non si scarica più**: niente versione offline pubblica, solo app.prvjournal.com | Scelta di Luca: non regalare il file a chi vuole copiare l'idea |
 | 04/12/2026 | **PRV Journal · Backtest online su app.prvjournal.com** come terzo strumento sul sito (scheda al posto di "In arrivo"); lancio con il carosello del modello "PRV Journal" in `strumenti.html` nello slot del mercoledì | Gratis e senza account come Board e Tracking; nessun costo di server; contenuto pronto per il feed |
