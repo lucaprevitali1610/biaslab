@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>PRV · Meme del venerdì "Stop Loss Pro" (parodia keynote)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Meme del venerdì: parodia di una presentazione di prodotto ("Stop Loss Pro"). Grafico di fantasia, nessun dato reale.
+// render(t) deterministico per il rendering a fotogrammi (render.js). Niente loghi, nomi o font di marchi terzi.
+const W = 1080, H = 1920, DUR = 22;
+const C = { bg:"#000", ink:"#f5f5f7", soft:"#a1a1a6", mute:"#6e6e73", gold:"#d6bf86", goldHi:"#f1e3b6", red:"#ff5a4f" };
+const cv = document.getElementById("c"), x = cv.getContext("2d");
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const out = p => 1 - Math.pow(1 - clamp(p), 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const vis = (t, a, b, fi = .45, fo = .4) => Math.min(out(seg(t, a, a + fi)), 1 - ease(seg(t, b - fo, b)));
+function text(s, px, y, { size = 80, font = "Inter", weight = 600, color = C.ink, align = "center", alpha = 1, italic = false, rise = 0, track = 0 } = {}) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha; x.fillStyle = color; x.textAlign = align; x.font = `${italic ? "italic " : ""}${weight} ${size}px "${font}"`;
+  if (track) x.letterSpacing = track + "px"; x.fillText(s, px, y + rise); x.restore();
+}
+const up = (t, a, d = .5) => ({ alpha: out(seg(t, a, a + d)), rise: 36 * (1 - out(seg(t, a, a + d))) });
+function glow(px, py, r, a, rgb = "255,90,79") { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+
+// candele di fantasia: discesa lenta, ombra che tocca lo stop al centesimo, poi esplosione al rialzo
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STOP = 100, CANDLES = []; { let p = 112;
+  for (let k = 0; k < 16; k++) { const o = p; p += (k < 12 ? -.95 : -.25) + (rnd() - .5) * 2.4; p = Math.max(p, 101.2); const c = p; CANDLES.push([o, Math.max(o, c) + rnd() * 1.1, Math.max(STOP + .6, Math.min(o, c) - rnd() * 1.1), c]); }
+  const o = p; CANDLES.push([o, o + .4, STOP - .02, STOP + 2.6]); p = STOP + 2.6;           // la candela che prende lo stop
+  for (let k = 0; k < 9; k++) { const o = p; p += 2.3 + rnd() * 1.2; const c = p; CANDLES.push([o, c + rnd() * .8, o - rnd() * .6, c]); } }
+const HIT = 16, TARGET = 120;
+
+function scene1(t) { // 0–4 · "Presentiamo"
+  const a = vis(t, 0, 4.2, .01, .45); if (a <= 0) return;
+  text("Presentiamo", W / 2, 820, { size: 54, weight: 500, color: C.soft, ...up(t, .2), alpha: a * out(seg(t, .2, .7)) });
+  const p = out(seg(t, .9, 1.7));
+  x.save(); x.translate(W / 2, 1010); x.scale(.92 + .08 * p, .92 + .08 * p);
+  text("Stop Loss", 0, 0, { size: 170, weight: 700, alpha: a * p, track: -4 }); x.restore();
+  const g = out(seg(t, 1.8, 2.6));
+  text("Pro.", W / 2, 1190, { size: 190, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: a * g });
+}
+function scene2(t) { // 4–8 · il prodotto
+  const a = vis(t, 4, 8.2); if (a <= 0) return;
+  const y = 980 + Math.sin(t * 1.6) * 10, w = 760 * out(seg(t, 4.1, 5));
+  glow(W / 2, y, 420, .35 * a);
+  x.save(); x.globalAlpha = a; x.strokeStyle = C.red; x.lineWidth = 10; x.lineCap = "round"; x.shadowColor = C.red; x.shadowBlur = 40;
+  x.beginPath(); x.moveTo(W / 2 - w / 2, y); x.lineTo(W / 2 + w / 2, y); x.stroke(); x.restore();
+  text("Il nostro stop più preciso.", W / 2, 640, { size: 66, weight: 700, ...up(t, 4.6), alpha: a * out(seg(t, 4.6, 5.1)) });
+  text("Di sempre.", W / 2, 1360, { size: 66, weight: 700, color: C.soft, alpha: a * out(seg(t, 5.6, 6.1)) });
+  text("Calibrato al centesimo sul punto esatto", W / 2, 1460, { size: 40, weight: 500, color: C.mute, alpha: a * out(seg(t, 6.3, 6.8)) });
+  text("in cui il mercato cambia idea.", W / 2, 1515, { size: 40, weight: 500, color: C.mute, alpha: a * out(seg(t, 6.3, 6.8)) });
+}
+function chart(t) { // 8–15 · la dimostrazione
+  const a = vis(t, 8, 15.2); if (a <= 0) return;
+  const n = CANDLES.length, shown = t < 11.2 ? (HIT) * ease(seg(t, 8.3, 11)) : HIT + 1 + (n - HIT - 1) * ease(seg(t, 12.2, 14));
+  const x0 = 90, x1 = W - 90, y0 = 1420, y1 = 700, lo = 97, hi = Math.max(...CANDLES.map(c => c[1])) + 1, cw = (x1 - x0) / n;
+  const X = k => x0 + (k + .5) * cw, Y = v => y0 - (v - lo) / (hi - lo) * (y0 - y1);
+  x.save(); x.globalAlpha = a;
+  // target e stop
+  x.setLineDash([12, 10]); x.strokeStyle = "rgba(214,191,134,.7)"; x.lineWidth = 3; x.beginPath(); x.moveTo(x0, Y(TARGET)); x.lineTo(x1, Y(TARGET)); x.stroke(); x.setLineDash([]);
+  text("target", x0, Y(TARGET) - 16, { size: 34, weight: 600, color: C.gold, align: "left", alpha: a });
+  const hitOn = t >= 11.1;
+  x.strokeStyle = C.red; x.lineWidth = 6; x.globalAlpha = a * (hitOn ? 1 - .6 * out(seg(t, 11.6, 12.2)) : 1);
+  x.beginPath(); x.moveTo(x0, Y(STOP)); x.lineTo(x1, Y(STOP)); x.stroke(); x.globalAlpha = a;
+  text("stop", x1, Y(STOP) + 50, { size: 34, weight: 600, color: C.red, align: "right", alpha: a });
+  for (let k = 0; k < Math.floor(shown); k++) { const [o, h, l, c] = CANDLES[k], g = c >= o, col = k > HIT ? C.gold : (g ? "#8e8e93" : "#48484a");
+    x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.moveTo(X(k), Y(h)); x.lineTo(X(k), Y(l)); x.stroke();
+    x.fillStyle = col; x.fillRect(X(k) - cw * .32, Y(Math.max(o, c)), cw * .64, Math.max(3, Math.abs(Y(o) - Y(c)))); }
+  if (t >= 10.9 && t < 12.2) { // la candela dello stop arriva al centesimo
+    const k = HIT, p = out(seg(t, 10.9, 11.15)), [o, , l] = CANDLES[k];
+    x.strokeStyle = C.ink; x.lineWidth = 3; x.beginPath(); x.moveTo(X(k), Y(o)); x.lineTo(X(k), Y(o + (l - o) * p)); x.stroke(); }
+  x.restore();
+  if (hitOn) { const f = 1 - seg(t, 11.1, 11.5); if (f > 0) { x.fillStyle = `rgba(255,90,79,${.35 * f})`; x.fillRect(0, 0, W, H); }
+    glow(X(HIT), Y(STOP), 160, .55 * a * (1 - seg(t, 11.2, 12.4)));
+    text("Stop preso.", W / 2, 520, { size: 84, weight: 800, color: C.red, alpha: a * out(seg(t, 11.1, 11.3)) * (1 - ease(seg(t, 12.6, 13))) }); }
+  text("Target raggiunto.", W / 2, 520, { size: 84, weight: 800, color: C.gold, alpha: a * out(seg(t, 13.6, 14)) });
+  text("Senza di te.", W / 2, 610, { size: 64, weight: 600, color: C.soft, alpha: a * out(seg(t, 14.1, 14.4)) });
+  text(t < 11 ? "Il prezzo scende verso il tuo stop…" : (t < 12.4 ? "Al centesimo." : ""), W / 2, 1560, { size: 46, weight: 500, color: C.soft, alpha: a * (t < 11 ? out(seg(t, 8.4, 8.9)) : out(seg(t, 11.2, 11.5)) * (1 - seg(t, 12.1, 12.4))) });
+}
+function specs(t) { // 15–19 · scheda tecnica
+  const a = vis(t, 15.2, 19.2); if (a <= 0) return;
+  const S = [["Precisione", "1 pip"], ["Tempismo", "perfetto"], ["Inversione", "3 secondi dopo"], ["Disponibile", "anche il 25 dicembre"]];
+  text("Scheda tecnica", W / 2, 520, { size: 46, weight: 600, color: C.mute, alpha: a * out(seg(t, 15.3, 15.7)), track: 2 });
+  S.forEach(([k, v], i) => { const p = out(seg(t, 15.5 + i * .45, 16 + i * .45)), y = 760 + i * 250;
+    text(k, W / 2, y, { size: 40, weight: 500, color: C.soft, alpha: a * p });
+    text(v, W / 2, y + 90, { size: i === 2 ? 92 : 84, weight: 800, color: i === 2 ? C.red : C.ink, alpha: a * p, rise: 24 * (1 - p) }); });
+}
+function end(t) { // 19–22 · chiusura
+  const a = out(seg(t, 19.2, 19.7)); if (a <= 0) return;
+  text("Stop Loss", W / 2, 880, { size: 130, weight: 700, alpha: a, track: -3 });
+  text("Pro.", W / 2, 1030, { size: 150, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: a });
+  text("Pensato per farti dire «lo sapevo».", W / 2, 1190, { size: 50, weight: 500, color: C.soft, alpha: out(seg(t, 19.8, 20.3)) });
+  text("Tagga chi ci è cascato questa settimana.", W / 2, 1500, { size: 44, weight: 600, color: C.ink, alpha: out(seg(t, 20.4, 20.9)) });
+  text("PRV · IL MEME DEL VENERDÌ", W / 2, 1760, { size: 30, weight: 600, color: "#8a6d33", alpha: out(seg(t, 20.4, 20.9)), track: 6 });
+}
+window.render = function (t) { x.fillStyle = C.bg; x.fillRect(0, 0, W, H); scene1(t); scene2(t); chart(t); specs(t); end(t); };
+window.DUR = DUR;
+window.ready = Promise.all([document.fonts.load('700 80px "Inter"'), document.fonts.load('800 80px "Inter"'), document.fonts.load('500 40px "Inter"'), document.fonts.load('italic 600 80px "Playfair Display"')]);
+if (!location.hash.includes("render")) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>
