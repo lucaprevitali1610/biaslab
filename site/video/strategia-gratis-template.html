@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>PRV · Video "La strategia gratis" (Oro Trend v2)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Video 1080×1920, 30 fps. render(t) disegna il fotogramma al tempo t (secondi): deterministico, per il rendering a fotogrammi.
+// Dati reali: backtest PRV Oro Trend v2 (oro H1, fascia 8–20, stop sotto il 4° FVG), HistData 2010–2026, costi 0,5 pb.
+const DATA = __DATA__;
+const W = 1080, H = 1920, DUR = 33;
+// massimo e minimo progressivi delle candele del trade d'esempio, per l'inquadratura che segue il prezzo
+const RUNHI = [], RUNLO = [];
+DATA.trade.bars.forEach((b, k) => { RUNHI[k] = Math.max(b[1], k ? RUNHI[k - 1] : -1e9); RUNLO[k] = Math.min(b[2], k ? RUNLO[k - 1] : 1e9); });
+DATA.trade.month = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][+DATA.trade.start.slice(3, 5) - 1] + " " + DATA.trade.start.slice(6);
+const C = { bg:"#070605", gold:"#d6bf86", goldHi:"#f1e3b6", goldLo:"#8a6d33", ink:"#f3ede0", soft:"#c9c0aa", mute:"#8f877a", neg:"#a8735f", line:"rgba(214,191,134,0.18)" };
+const cv = document.getElementById("c"), x = cv.getContext("2d");
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const out = p => 1 - Math.pow(1 - clamp(p), 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+// opacità di una scena: entra in [a, a+fi], resta, esce in [b-fo, b]
+const vis = (t, a, b, fi = .5, fo = .5) => Math.min(out(seg(t, a, a + fi)), 1 - ease(seg(t, b - fo, b)));
+const fmt = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d).replace(".", ",");
+
+function text(s, px, y, { size = 80, font = "Inter", weight = 600, color = C.ink, align = "center", alpha = 1, italic = false, rise = 0, track = 0 } = {}) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha; x.fillStyle = color; x.textAlign = align; x.textBaseline = "alphabetic";
+  x.font = `${italic ? "italic " : ""}${weight} ${size}px "${font}"`;
+  if (track) x.letterSpacing = track + "px";
+  x.fillText(s, px, y + rise); x.restore();
+}
+function glow(px, py, r, a) { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(214,191,134,${a})`); g.addColorStop(1, "rgba(214,191,134,0)"); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+function bg(t) {
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  glow(W * .5 + Math.sin(t * .25) * 120, H * .38 + Math.cos(t * .2) * 80, 900, .07);
+  // marchio fisso in alto
+  text("PRV · ORO TREND", W / 2, 150, { size: 30, weight: 600, color: C.goldLo, track: 8 });
+}
+// ---------------------------------------------------------------- scene
+function s1(t) { // 0–3.6 · gancio
+  const a = vis(t, 0, 3.6, .01, .5);
+  text("Ti regalo", W / 2, 760, { size: 120, weight: 600, alpha: a * out(seg(t, .1, .7)), rise: 40 * (1 - out(seg(t, .1, .7))) });
+  text("la mia strategia.", W / 2, 900, { size: 120, weight: 600, alpha: a * out(seg(t, .45, 1.05)), rise: 40 * (1 - out(seg(t, .45, 1.05))) });
+  const g = out(seg(t, 1.3, 2.1));
+  x.save(); x.translate(W / 2, 1160); x.scale(.85 + .15 * g, .85 + .15 * g);
+  glow(0, -60, 420, .18 * g * a);
+  text("Gratis.", 0, 0, { size: 230, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: a * g });
+  x.restore();
+  text("Regole complete + indicatore", W / 2, 1330, { size: 46, weight: 500, color: C.soft, alpha: a * out(seg(t, 2.1, 2.7)) });
+}
+function s2(t) { // 3.6–7.6 · 2 su 3
+  const a = vis(t, 3.6, 7.6);
+  if (a <= 0) return;
+  text("Perde", W / 2, 640, { size: 110, weight: 600, alpha: a });
+  text("2 trade su 3.", W / 2, 780, { size: 130, weight: 700, alpha: a * out(seg(t, 3.9, 4.5)) });
+  for (let k = 0; k < 3; k++) {
+    const p = out(seg(t, 4.6 + k * .3, 5.1 + k * .3)), cx = W / 2 + (k - 1) * 230, cy = 1060;
+    x.save(); x.globalAlpha = a * p; x.beginPath(); x.arc(cx, cy, 80 * (.6 + .4 * p), 0, Math.PI * 2);
+    if (k < 2) { x.strokeStyle = C.neg; x.lineWidth = 6; x.stroke(); text("−1R", cx, cy + 18, { size: 50, weight: 600, color: C.neg, alpha: a * p }); }
+    else { x.fillStyle = C.gold; x.fill(); text("+R", cx, cy + 18, { size: 54, weight: 800, color: C.bg, alpha: a * p }); }
+    x.restore();
+  }
+  text("Vince solo il " + Math.round(DATA.stats.win * 100) + "% delle volte.", W / 2, 1300, { size: 52, weight: 500, color: C.soft, alpha: a * out(seg(t, 5.7, 6.3)) });
+}
+function s3(t) { // 7.6–12.6 · curva
+  const a = vis(t, 7.6, 12.6);
+  if (a <= 0) return;
+  text("Eppure,", W / 2, 470, { size: 92, weight: 600, alpha: a * out(seg(t, 7.7, 8.2)) });
+  text("in 17 anni di backtest:", W / 2, 580, { size: 70, weight: 500, color: C.soft, alpha: a * out(seg(t, 8, 8.5)) });
+  const cur = DATA.curve, n = cur.length, p = ease(seg(t, 8.4, 11.2)), m = Math.max(1, Math.floor(p * (n - 1)));
+  const x0 = 110, x1 = W - 110, y0 = 1450, y1 = 820;
+  const vmin = Math.min(0, ...cur.map(c => c[1])), vmax = Math.max(...cur.map(c => c[1]));
+  const X = i => x0 + i / (n - 1) * (x1 - x0), Y = v => y0 - (v - vmin) / (vmax - vmin) * (y0 - y1);
+  x.save(); x.globalAlpha = a;
+  x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(x0, Y(0)); x.lineTo(x1, Y(0)); x.stroke();
+  const gr = x.createLinearGradient(0, y1, 0, y0); gr.addColorStop(0, "rgba(214,191,134,.28)"); gr.addColorStop(1, "rgba(214,191,134,0)");
+  x.beginPath(); x.moveTo(X(0), Y(0)); for (let i = 0; i <= m; i++) x.lineTo(X(i), Y(cur[i][1])); x.lineTo(X(m), Y(0)); x.closePath(); x.fillStyle = gr; x.fill();
+  x.beginPath(); for (let i = 0; i <= m; i++) i ? x.lineTo(X(i), Y(cur[i][1])) : x.moveTo(X(i), Y(cur[i][1]));
+  x.strokeStyle = C.gold; x.lineWidth = 7; x.lineJoin = "round"; x.stroke();
+  glow(X(m), Y(cur[m][1]), 70, .5); x.fillStyle = C.goldHi; x.beginPath(); x.arc(X(m), Y(cur[m][1]), 11, 0, Math.PI * 2); x.fill();
+  x.restore();
+  text(cur[0][0].slice(0, 4), x0, y0 + 70, { size: 34, color: C.mute, align: "left", alpha: a });
+  text(cur[n - 1][0].slice(0, 4), x1, y0 + 70, { size: 34, color: C.mute, align: "right", alpha: a });
+  text(fmt(cur[m][1], 0) + "R", W / 2, 1700, { size: 150, weight: 800, color: C.gold, alpha: a * out(seg(t, 8.5, 9)) });
+  text("R cumulati · oro H1 · al netto dei costi", W / 2, 1775, { size: 34, color: C.mute, alpha: a * out(seg(t, 8.6, 9.1)) });
+}
+function chart(t, a) { // 12.6–23.8 · le regole su un trade vero
+  const T = DATA.trade, B = T.bars, n = B.length, ek = T.entry_k, xk = T.exit_k;
+  // quante candele mostrare: prima la base fino all'ingresso, poi il trade che corre
+  const sf = t < 15.2 ? ek * out(seg(t, 12.8, 14.2)) + 1 : Math.min(n, ek + 1 + (xk - ek + 3) * ease(seg(t, 18.6, 22.4)));
+  const shown = Math.floor(sf);
+  // inquadratura che segue il prezzo: finestra orizzontale e scala verticale interpolate (niente scatti)
+  const span = Math.max(sf + 4, ek + 12);
+  const k0 = Math.min(n - 1, Math.floor(span)), fr = span - Math.floor(span);
+  const lerp = (u, v) => u + (v - u) * fr;
+  const hi = lerp(RUNHI[Math.min(n - 1, k0)], RUNHI[Math.min(n - 1, k0 + 1)]) + T.risk * .25;
+  const lo = Math.min(lerp(RUNLO[Math.min(n - 1, k0)], RUNLO[Math.min(n - 1, k0 + 1)]), T.e - T.risk) - T.risk * .25;
+  const x0 = 70, x1 = W - 70, y0 = 1500, y1 = 640, cw = (x1 - x0) / span;
+  const X = k => x0 + (k + .5) * cw, Y = v => y0 - (v - lo) / (hi - lo) * (y0 - y1);
+  x.save(); x.globalAlpha = a;
+  // massimo delle 20 candele (regola 1)
+  const r1 = out(seg(t, 14.2, 14.8)) * (1 - ease(seg(t, 18.4, 19)));
+  if (r1 > 0) { x.globalAlpha = a * r1; x.setLineDash([14, 10]); x.strokeStyle = C.soft; x.lineWidth = 3; x.beginPath(); x.moveTo(X(ek - 21), Y(T.hi20)); x.lineTo(X(ek), Y(T.hi20)); x.stroke(); x.setLineDash([]); x.globalAlpha = a; }
+  // FVG
+  for (const [k, g0, g1] of T.fvg) { if (k >= shown) continue; const f = out(seg(t, 19 + (k - ek) / (xk - ek) * 3.4, 19.4 + (k - ek) / (xk - ek) * 3.4));
+    const fl = 1 - out(seg(t, 19.4 + (k - ek) / (xk - ek) * 3.4, 20.2 + (k - ek) / (xk - ek) * 3.4));
+    x.fillStyle = `rgba(214,191,134,${(.22 + .4 * fl) * f})`; x.fillRect(X(k - 2) - cw * .45, Y(g1), cw * 2.9, Math.max(3, Y(g0) - Y(g1)));
+    x.strokeStyle = `rgba(241,227,182,${.6 * f})`; x.lineWidth = 1.5; x.strokeRect(X(k - 2) - cw * .45, Y(g1), cw * 2.9, Math.max(3, Y(g0) - Y(g1))); }
+  // candele
+  for (let k = 0; k < shown; k++) { const [o, h, l, c] = B[k], up = c >= o, col = k >= ek && k <= xk ? (up ? C.gold : C.neg) : (up ? "#6d6352" : "#4a4238");
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.moveTo(X(k), Y(h)); x.lineTo(X(k), Y(l)); x.stroke();
+    x.fillStyle = col; const yb = Y(Math.max(o, c)), hb = Math.max(2, Math.abs(Y(o) - Y(c))); x.fillRect(X(k) - cw * .34, yb, cw * .68, hb); }
+  // ingresso e stop
+  if (shown > ek) {
+    const re = out(seg(t, 15.2, 15.8));
+    x.globalAlpha = a * re; x.strokeStyle = C.ink; x.lineWidth = 2; x.setLineDash([6, 8]); x.beginPath(); x.moveTo(X(ek), Y(T.e)); x.lineTo(X(Math.min(shown - 1, xk)), Y(T.e)); x.stroke(); x.setLineDash([]);
+    const rs = out(seg(t, 16.6, 17.2));
+    x.globalAlpha = a * rs; x.strokeStyle = "#c98a72"; x.lineWidth = 5; x.beginPath();
+    for (let k = ek; k < Math.min(shown, xk + 1); k++) { const s = T.stop[k]; if (s == null) continue; const yy = Y(s); k === ek ? x.moveTo(X(k) - cw / 2, yy) : x.lineTo(X(k) - cw / 2, yy); x.lineTo(X(k) + cw / 2, yy); }
+    if (shown - 1 < ek + 10) { x.moveTo(X(ek) - cw / 2, Y(T.stop[ek])); x.lineTo(X(ek + 10), Y(T.stop[ek])); }
+    x.stroke(); x.globalAlpha = a;
+    if (t < 18.6) text("stop", X(ek + 10) + 10, Y(T.stop[ek]) + 14, { size: 36, weight: 600, color: "#c98a72", align: "left", alpha: a * rs * (1 - ease(seg(t, 18.2, 18.6))) });
+  }
+  x.restore();
+  // esito
+  const rx = out(seg(t, 22.4, 23));
+  if (rx > 0) { const yy = Y(T.ex); glow(X(xk), yy, 120, .35 * rx * a);
+    x.save(); x.globalAlpha = a * rx; x.fillStyle = C.goldHi; x.beginPath(); x.arc(X(xk), yy, 12, 0, Math.PI * 2); x.fill(); x.restore();
+    text("Uscita sullo stop", W - 90, 1640, { size: 40, weight: 500, color: C.soft, align: "right", alpha: a * rx });
+    text(fmt(T.r, 1) + "R", W - 90, 1760, { size: 120, weight: 800, color: C.goldHi, align: "right", alpha: a * rx }); }
+  text("Trade reale · oro H1 · " + T.month, 90, 1650, { size: 34, color: C.mute, align: "left", alpha: a });
+}
+function s4(t) { // 12.6–23.8 · regole
+  const a = vis(t, 12.6, 23.8);
+  if (a <= 0) return;
+  chart(t, a);
+  const steps = [
+    [14.2, 16.6, "1", "Chiude sopra il massimo", "delle ultime 20 candele → long"],
+    [16.6, 18.6, "2", "Stop iniziale", "a 2 ATR"],
+    [18.6, 23.8, "3", "Niente target: lo stop sale", "dietro gli FVG"]];
+  for (const [a0, a1, nn, l1, l2] of steps) {
+    const v = vis(t, a0, a1, .4, .35);
+    if (v <= 0) continue;
+    text(nn, 110, 330, { size: 120, font: "Playfair Display", italic: true, weight: 600, color: C.gold, align: "left", alpha: a * v });
+    text(l1, 200, 300, { size: 54, weight: 600, align: "left", alpha: a * v, rise: 20 * (1 - out(seg(t, a0, a0 + .4))) });
+    text(l2, 200, 372, { size: 54, weight: 600, color: C.soft, align: "left", alpha: a * v, rise: 20 * (1 - out(seg(t, a0, a0 + .4))) });
+  }
+  text("Grafico H1 · oro", 110, 470, { size: 34, color: C.mute, align: "left", alpha: a * out(seg(t, 12.8, 13.3)) });
+}
+function s5(t) { // 23.8–28.8 · numeri e onestà
+  const a = vis(t, 23.8, 28.8);
+  if (a <= 0) return;
+  const S = DATA.stats;
+  const items = [[fmt(S.exp, 2) + "R", "a trade, in media"], [Math.round(S.years) + " anni", "di dati storici"], [String(S.n).replace(/\B(?=(\d{3})+(?!\d))/g, "."), "trade nel backtest"]];
+  items.forEach(([v, l], k) => { const p = out(seg(t, 24 + k * .35, 24.6 + k * .35));
+    text(v, W / 2, 560 + k * 290, { size: 140, weight: 800, color: k ? C.ink : C.gold, alpha: a * p, rise: 30 * (1 - p) });
+    text(l, W / 2, 630 + k * 290, { size: 42, weight: 500, color: C.soft, alpha: a * p }); });
+  const h = out(seg(t, 25.8, 26.4));
+  text("Backtest, non una promessa.", W / 2, 1450, { size: 56, weight: 600, alpha: a * h });
+  text("Ci sono state anche " + S.worst + " perdite di fila.", W / 2, 1530, { size: 46, weight: 500, color: C.soft, alpha: a * h });
+  text("La sto testando dal vivo.", W / 2, 1610, { size: 46, weight: 500, color: C.soft, alpha: a * out(seg(t, 26.4, 27)) });
+}
+function s6(t) { // 28.8–33 · chiamata all'azione
+  const a = out(seg(t, 28.8, 29.4));
+  if (a <= 0) return;
+  text("Indicatore + regole.", W / 2, 760, { size: 96, weight: 700, alpha: a });
+  const g = out(seg(t, 29.3, 30));
+  glow(W / 2, 880, 380, .16 * g);
+  text("Gratis.", W / 2, 940, { size: 180, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: g });
+  const c2 = out(seg(t, 30.1, 30.7));
+  x.save(); x.globalAlpha = c2; x.strokeStyle = C.gold; x.lineWidth = 3; const bw = 700, bh = 130;
+  x.beginPath(); x.roundRect(W / 2 - bw / 2, 1100, bw, bh, 65); x.stroke(); x.restore();
+  text("Canale Telegram · link in bio", W / 2, 1184, { size: 48, weight: 600, color: C.goldHi, alpha: c2 });
+  text("t.me/prvbias", W / 2, 1310, { size: 44, font: "IBM Plex Mono", weight: 500, color: C.soft, alpha: c2 });
+  text("Contenuto informativo, non è un consiglio finanziario.", W / 2, 1720, { size: 30, color: C.mute, alpha: c2 });
+  text("Risultati di backtest: non garantiscono risultati futuri.", W / 2, 1765, { size: 30, color: C.mute, alpha: c2 });
+}
+window.render = function (t) { bg(t); s1(t); s2(t); s3(t); s4(t); s5(t); s6(t); };
+window.DUR = DUR;
+window.ready = document.fonts.load('600 80px "Inter"').then(() => Promise.all([document.fonts.load('italic 600 80px "Playfair Display"'), document.fonts.load('800 80px "Inter"'), document.fonts.load('500 40px "IBM Plex Mono"')]));
+// anteprima nel browser (senza rendering a fotogrammi)
+if (!location.hash.includes("render")) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>

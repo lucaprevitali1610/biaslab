@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>PRV · Video "La strategia gratis" (Oro Trend v2)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Video 1080×1920, 30 fps. render(t) disegna il fotogramma al tempo t (secondi): deterministico, per il rendering a fotogrammi.
+// Dati reali: backtest PRV Oro Trend v2 (oro H1, fascia 8–20, stop sotto il 4° FVG), HistData 2010–2026, costi 0,5 pb.
+const DATA = {"stats": {"n": 2070, "exp": 0.14348584111355192, "t": 2.675926015677304, "win": 0.32560386473429953, "aw": 2.4687498728987696, "al": -0.9791702888457868, "tot": 297.01569110505244, "per_year": 17.67432081722392, "dd": -30.545355019346644, "worst": 21, "years": 16.804928131416837, "first": "2010", "last": "11/2026"}, "curve": [["2010-01", 0.4], ["2010-02", -0.2], ["2010-03", -2.1], ["2010-04", 6.3], ["2010-05", 9.6], ["2010-06", 7.4], ["2010-07", 6.9], ["2010-08", 2.3], ["2010-09", -1.4], ["2010-10", 1.9], ["2010-11", 2.2], ["2010-12", 0.6], ["2011-01", -0.7], ["2011-02", 4.4], ["2011-03", 1.4], ["2011-04", 1.1], ["2011-05", 1.6], ["2011-06", -6.4], ["2011-07", 0.2], ["2011-08", 13.4], ["2011-09", 21.7], ["2011-10", 26.2], ["2011-11", 25.8], ["2011-12", 32.8], ["2012-01", 32.6], ["2012-02", 28.2], ["2012-03", 28.1], ["2012-04", 23.8], ["2012-05", 30.5], ["2012-06", 38.3], ["2012-07", 31.7], ["2012-08", 37.8], ["2012-09", 34.2], ["2012-10", 35.5], ["2012-11", 36.0], ["2012-12", 45.4], ["2013-01", 44.2], ["2013-02", 51.4], ["2013-03", 45.4], ["2013-04", 81.4], ["2013-05", 76.9], ["2013-06", 91.7], ["2013-07", 80.3], ["2013-08", 83.6], ["2013-09", 84.2], ["2013-10", 77.3], ["2013-11", 86.3], ["2013-12", 84.6], ["2014-01", 87.6], ["2014-02", 94.8], ["2014-03", 100.2], ["2014-04", 101.7], ["2014-05", 97.2], ["2014-06", 119.3], ["2014-07", 115.0], ["2014-08", 120.4], ["2014-09", 120.3], ["2014-10", 114.7], ["2014-11", 117.2], ["2014-12", 113.3], ["2015-01", 112.5], ["2015-02", 104.6], ["2015-03", 110.3], ["2015-04", 108.6], ["2015-05", 109.8], ["2015-06", 99.3], ["2015-07", 100.9], ["2015-08", 100.3], ["2015-09", 107.2], ["2015-10", 105.5], ["2015-11", 115.6], ["2015-12", 107.3], ["2016-01", 111.2], ["2016-02", 111.2], ["2016-03", 114.2], ["2016-04", 117.2], ["2016-05", 120.3], ["2016-06", 126.5], ["2016-07", 133.6], ["2016-08", 131.0], ["2016-09", 128.5], ["2016-10", 129.5], ["2016-11", 139.1], ["2016-12", 128.4], ["2017-01", 123.6], ["2017-02", 116.6], ["2017-03", 118.3], ["2017-04", 118.7], ["2017-05", 128.5], ["2017-06", 123.8], ["2017-07", 130.2], ["2017-08", 130.6], ["2017-09", 128.1], ["2017-10", 125.9], ["2017-11", 116.1], ["2017-12", 117.4], ["2018-01", 135.1], ["2018-02", 138.4], ["2018-03", 150.4], ["2018-04", 149.0], ["2018-05", 150.3], ["2018-06", 150.3], ["2018-07", 144.7], ["2018-08", 144.8], ["2018-09", 138.2], ["2018-10", 137.9], ["2018-11", 137.9], ["2018-12", 137.4], ["2019-01", 130.6], ["2019-02", 141.4], ["2019-03", 138.5], ["2019-04", 141.0], ["2019-05", 143.0], ["2019-06", 146.2], ["2019-07", 142.0], ["2019-08", 144.3], ["2019-09", 143.9], ["2019-10", 145.7], ["2019-11", 145.7], ["2019-12", 140.5], ["2020-01", 155.5], ["2020-02", 171.1], ["2020-03", 183.6], ["2020-04", 191.1], ["2020-05", 184.9], ["2020-06", 184.2], ["2020-07", 202.7], ["2020-08", 209.4], ["2020-09", 212.3], ["2020-10", 204.6], ["2020-11", 210.3], ["2020-12", 209.1], ["2021-01", 207.9], ["2021-02", 212.6], ["2021-03", 213.0], ["2021-04", 211.8], ["2021-05", 211.8], ["2021-06", 221.3], ["2021-07", 202.9], ["2021-08", 215.2], ["2021-09", 215.9], ["2021-10", 202.3], ["2021-11", 204.7], ["2021-12", 197.1], ["2022-01", 203.6], ["2022-02", 209.2], ["2022-03", 209.1], ["2022-04", 208.9], ["2022-05", 210.4], ["2022-06", 198.5], ["2022-07", 201.1], ["2022-08", 207.1], ["2022-09", 211.2], ["2022-10", 215.7], ["2022-11", 225.9], ["2022-12", 222.1], ["2023-01", 215.0], ["2023-02", 211.3], ["2023-03", 218.1], ["2023-04", 211.5], ["2023-05", 212.2], ["2023-06", 209.0], ["2023-07", 210.0], ["2023-08", 211.7], ["2023-09", 216.1], ["2023-10", 233.6], ["2023-11", 240.9], ["2023-12", 239.5], ["2024-01", 229.6], ["2024-02", 224.5], ["2024-03", 224.6], ["2024-04", 230.8], ["2024-05", 237.0], ["2024-06", 230.3], ["2024-07", 242.3], ["2024-08", 249.1], ["2024-09", 251.6], ["2024-10", 242.2], ["2024-11", 252.4], ["2024-12", 254.6], ["2025-01", 251.6], ["2025-02", 246.8], ["2025-03", 248.2], ["2025-04", 266.6], ["2025-05", 273.6], ["2025-06", 270.2], ["2025-07", 273.5], ["2025-08", 266.1], ["2025-09", 286.4], ["2025-10", 290.1], ["2025-11", 288.0], ["2025-12", 285.6], ["2026-01", 297.7], ["2026-02", 299.1], ["2026-03", 306.9], ["2026-04", 306.1], ["2026-05", 296.7], ["2026-06", 300.1], ["2026-07", 292.7], ["2026-08", 299.6], ["2026-09", 302.2], ["2026-10", 293.1], ["2026-11", 297.0]], "trade": {"start": "26/03/2025", "entry_k": 24, "exit_k": 111, "e": 3039.815, "ex": 3117.885, "r": 6.8, "risk": 11.430100000000039, "hi20": 3038.495, "bars": [[3023.93, 3024.07, 3017.26, 3018.51], [3018.37, 3024.76, 3016.86, 3023.09], [3023.07, 3030.28, 3023.05, 3027.3], [3027.34, 3029.93, 3025.05, 3026.93], [3026.93, 3027.28, 3015.59, 3016.46], [3016.45, 3021.55, 3014.68, 3017.26], [3017.34, 3018.72, 3012.12, 3015.78], [3015.78, 3019.89, 3015.03, 3015.49], [3015.49, 3018.9, 3015.11, 3018.55], [3018.61, 3020.68, 3017.93, 3018.16], [3018.16, 3018.88, 3015.55, 3017.11], [3017.14, 3021.68, 3017.03, 3018.68], [3018.67, 3020.75, 3017.74, 3019.22], [3019.2, 3021.61, 3017.3, 3021.39], [3021.37, 3025.59, 3021.36, 3025.12], [3025.14, 3028.16, 3022.7, 3023.3], [3023.36, 3032.68, 3023.05, 3031.45], [3031.47, 3034.07, 3029.43, 3033.47], [3033.45, 3038.49, 3031.52, 3033.91], [3033.97, 3035.72, 3029.1, 3029.5], [3029.5, 3033.16, 3026.53, 3029.9], [3029.82, 3036.53, 3029.09, 3035.72], [3035.82, 3037.85, 3033.57, 3035.91], [3035.91, 3040.97, 3034.46, 3039.82], [3039.82, 3055.66, 3039.65, 3051.16], [3051.23, 3055.55, 3048.65, 3054.43], [3054.47, 3055.8, 3046.95, 3049.88], [3049.84, 3052.01, 3033.3, 3040.36], [3040.39, 3059.52, 3040.39, 3057.36], [3057.47, 3058.97, 3051.02, 3051.88], [3051.87, 3054.05, 3047.45, 3048.2], [3048.22, 3053.05, 3047.57, 3052.66], [3052.61, 3057.3, 3052.36, 3055.72], [3055.7, 3057.68, 3054.76, 3057.36], [3057.36, 3057.47, 3054.76, 3055.51], [3055.5, 3057.45, 3054.25, 3054.75], [3054.85, 3055.88, 3053.88, 3055.28], [3055.18, 3063.34, 3054.68, 3061.89], [3061.64, 3073.82, 3061.64, 3073.66], [3073.68, 3077.36, 3069.84, 3071.7], [3071.51, 3076.45, 3069.45, 3075.07], [3075.07, 3075.16, 3072.3, 3073.68], [3073.74, 3081.8, 3072.3, 3077.65], [3077.65, 3084.85, 3076.49, 3084.59], [3084.55, 3085.84, 3077.45, 3078.86], [3078.86, 3081.12, 3065.8, 3072.72], [3072.72, 3075.99, 3069.47, 3072.74], [3072.74, 3074.43, 3067.16, 3074.14], [3074.14, 3079.7, 3073.88, 3076.14], [3076.18, 3081.72, 3072.24, 3077.26], [3077.24, 3084.01, 3070.59, 3082.91], [3083.05, 3086.72, 3067.84, 3069.78], [3069.78, 3085.57, 3067.11, 3083.55], [3083.55, 3086.6, 3080.2, 3083.72], [3083.72, 3085.7, 3075.84, 3077.26], [3077.35, 3080.28, 3073.36, 3079.57], [3079.57, 3081.68, 3079.25, 3080.62], [3080.59, 3085.57, 3080.59, 3083.9], [3086.5, 3097.72, 3085.36, 3089.8], [3088.84, 3089.6, 3077.25, 3078.75], [3078.75, 3095.1, 3076.49, 3094.61], [3094.61, 3107.07, 3093.72, 3106.47], [3106.35, 3111.57, 3104.9, 3106.95], [3106.88, 3115.68, 3105.72, 3113.05], [3113.03, 3119.7, 3107.2, 3116.35], [3116.35, 3127.82, 3113.26, 3119.01], [3119.03, 3125.22, 3118.33, 3124.35], [3124.35, 3126.99, 3120.76, 3121.99], [3121.99, 3123.14, 3111.74, 3114.85], [3114.85, 3123.55, 3111.65, 3118.2], [3118.22, 3119.59, 3113.1, 3119.32], [3119.34, 3126.56, 3117.91, 3124.38], [3124.38, 3124.51, 3099.68, 3113.4], [3113.3, 3123.45, 3110.72, 3123.09], [3123.09, 3127.09, 3112.68, 3113.64], [3113.64, 3120.55, 3111.41, 3117.41], [3117.39, 3120.2, 3115.68, 3117.78], [3117.78, 3123.25, 3117.14, 3121.32], [3121.32, 3124.53, 3120.82, 3124.28], [3124.3, 3124.64, 3122.78, 3122.91], [3122.3, 3125.5, 3121.5, 3122.55], [3122.55, 3126.4, 3119.83, 3120.35], [3120.26, 3127.75, 3120.07, 3126.99], [3126.99, 3137.95, 3126.29, 3135.26], [3135.24, 3145.43, 3132.76, 3144.93], [3144.86, 3147.2, 3142.36, 3145.82], [3145.82, 3147.72, 3142.45, 3144.49], [3144.47, 3148.84, 3130.2, 3131.85], [3131.85, 3138.07, 3126.31, 3133.55], [3133.55, 3137.57, 3123.92, 3127.35], [3127.35, 3135.47, 3126.16, 3130.8], [3130.89, 3133.97, 3129.95, 3132.12], [3132.14, 3138.82, 3130.59, 3132.12], [3132.1, 3135.7, 3128.47, 3130.15], [3130.16, 3134.45, 3127.57, 3133.18], [3133.22, 3136.93, 3128.0, 3133.28], [3133.47, 3135.14, 3123.51, 3128.53], [3128.51, 3132.88, 3113.2, 3113.51], [3113.5, 3116.64, 3100.66, 3106.47], [3106.47, 3114.47, 3105.59, 3113.51], [3113.49, 3118.49, 3113.12, 3114.01], [3113.97, 3119.0, 3113.53, 3118.7], [3118.6, 3120.62, 3112.89, 3113.03], [3112.9, 3114.55, 3107.45, 3111.05], [3111.15, 3116.03, 3111.01, 3115.0], [3115.0, 3123.65, 3112.77, 3122.72], [3122.72, 3135.2, 3121.09, 3132.91], [3132.89, 3135.53, 3128.32, 3128.4], [3128.38, 3131.95, 3124.36, 3125.22], [3125.31, 3126.51, 3115.36, 3115.9], [3116.1, 3119.0, 3108.01, 3117.82], [3117.89, 3119.65, 3113.82, 3116.34], [3116.3, 3125.89, 3112.01, 3125.07], [3125.11, 3133.74, 3123.2, 3131.11], [3131.12, 3131.39, 3126.78, 3130.88]], "stop": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3028.38, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3053.05, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3080.28, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3095.1, 3127.75, 3127.75], "fvg": [[25, 3040.97, 3048.65], [33, 3053.05, 3054.76], [38, 3055.88, 3061.64], [39, 3063.34, 3069.84], [43, 3075.16, 3076.49], [57, 3080.28, 3080.59], [58, 3081.68, 3085.36], [61, 3089.6, 3093.72], [62, 3095.1, 3104.9], [78, 3120.2, 3120.82], [84, 3127.75, 3132.76], [85, 3137.95, 3142.36], [106, 3116.03, 3121.09], [107, 3123.65, 3128.32]]}};
+const W = 1080, H = 1920, DUR = 33;
+// massimo e minimo progressivi delle candele del trade d'esempio, per l'inquadratura che segue il prezzo
+const RUNHI = [], RUNLO = [];
+DATA.trade.bars.forEach((b, k) => { RUNHI[k] = Math.max(b[1], k ? RUNHI[k - 1] : -1e9); RUNLO[k] = Math.min(b[2], k ? RUNLO[k - 1] : 1e9); });
+DATA.trade.month = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][+DATA.trade.start.slice(3, 5) - 1] + " " + DATA.trade.start.slice(6);
+const C = { bg:"#070605", gold:"#d6bf86", goldHi:"#f1e3b6", goldLo:"#8a6d33", ink:"#f3ede0", soft:"#c9c0aa", mute:"#8f877a", neg:"#a8735f", line:"rgba(214,191,134,0.18)" };
+const cv = document.getElementById("c"), x = cv.getContext("2d");
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const out = p => 1 - Math.pow(1 - clamp(p), 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+// opacità di una scena: entra in [a, a+fi], resta, esce in [b-fo, b]
+const vis = (t, a, b, fi = .5, fo = .5) => Math.min(out(seg(t, a, a + fi)), 1 - ease(seg(t, b - fo, b)));
+const fmt = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d).replace(".", ",");
+
+function text(s, px, y, { size = 80, font = "Inter", weight = 600, color = C.ink, align = "center", alpha = 1, italic = false, rise = 0, track = 0 } = {}) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha; x.fillStyle = color; x.textAlign = align; x.textBaseline = "alphabetic";
+  x.font = `${italic ? "italic " : ""}${weight} ${size}px "${font}"`;
+  if (track) x.letterSpacing = track + "px";
+  x.fillText(s, px, y + rise); x.restore();
+}
+function glow(px, py, r, a) { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(214,191,134,${a})`); g.addColorStop(1, "rgba(214,191,134,0)"); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+function bg(t) {
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  glow(W * .5 + Math.sin(t * .25) * 120, H * .38 + Math.cos(t * .2) * 80, 900, .07);
+  // marchio fisso in alto
+  text("PRV · ORO TREND", W / 2, 150, { size: 30, weight: 600, color: C.goldLo, track: 8 });
+}
+// ---------------------------------------------------------------- scene
+function s1(t) { // 0–3.6 · gancio
+  const a = vis(t, 0, 3.6, .01, .5);
+  text("Ti regalo", W / 2, 760, { size: 120, weight: 600, alpha: a * out(seg(t, .1, .7)), rise: 40 * (1 - out(seg(t, .1, .7))) });
+  text("la mia strategia.", W / 2, 900, { size: 120, weight: 600, alpha: a * out(seg(t, .45, 1.05)), rise: 40 * (1 - out(seg(t, .45, 1.05))) });
+  const g = out(seg(t, 1.3, 2.1));
+  x.save(); x.translate(W / 2, 1160); x.scale(.85 + .15 * g, .85 + .15 * g);
+  glow(0, -60, 420, .18 * g * a);
+  text("Gratis.", 0, 0, { size: 230, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: a * g });
+  x.restore();
+  text("Regole complete + indicatore", W / 2, 1330, { size: 46, weight: 500, color: C.soft, alpha: a * out(seg(t, 2.1, 2.7)) });
+}
+function s2(t) { // 3.6–7.6 · 2 su 3
+  const a = vis(t, 3.6, 7.6);
+  if (a <= 0) return;
+  text("Perde", W / 2, 640, { size: 110, weight: 600, alpha: a });
+  text("2 trade su 3.", W / 2, 780, { size: 130, weight: 700, alpha: a * out(seg(t, 3.9, 4.5)) });
+  for (let k = 0; k < 3; k++) {
+    const p = out(seg(t, 4.6 + k * .3, 5.1 + k * .3)), cx = W / 2 + (k - 1) * 230, cy = 1060;
+    x.save(); x.globalAlpha = a * p; x.beginPath(); x.arc(cx, cy, 80 * (.6 + .4 * p), 0, Math.PI * 2);
+    if (k < 2) { x.strokeStyle = C.neg; x.lineWidth = 6; x.stroke(); text("−1R", cx, cy + 18, { size: 50, weight: 600, color: C.neg, alpha: a * p }); }
+    else { x.fillStyle = C.gold; x.fill(); text("+R", cx, cy + 18, { size: 54, weight: 800, color: C.bg, alpha: a * p }); }
+    x.restore();
+  }
+  text("Vince solo il " + Math.round(DATA.stats.win * 100) + "% delle volte.", W / 2, 1300, { size: 52, weight: 500, color: C.soft, alpha: a * out(seg(t, 5.7, 6.3)) });
+}
+function s3(t) { // 7.6–12.6 · curva
+  const a = vis(t, 7.6, 12.6);
+  if (a <= 0) return;
+  text("Eppure,", W / 2, 470, { size: 92, weight: 600, alpha: a * out(seg(t, 7.7, 8.2)) });
+  text("in 17 anni di backtest:", W / 2, 580, { size: 70, weight: 500, color: C.soft, alpha: a * out(seg(t, 8, 8.5)) });
+  const cur = DATA.curve, n = cur.length, p = ease(seg(t, 8.4, 11.2)), m = Math.max(1, Math.floor(p * (n - 1)));
+  const x0 = 110, x1 = W - 110, y0 = 1450, y1 = 820;
+  const vmin = Math.min(0, ...cur.map(c => c[1])), vmax = Math.max(...cur.map(c => c[1]));
+  const X = i => x0 + i / (n - 1) * (x1 - x0), Y = v => y0 - (v - vmin) / (vmax - vmin) * (y0 - y1);
+  x.save(); x.globalAlpha = a;
+  x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(x0, Y(0)); x.lineTo(x1, Y(0)); x.stroke();
+  const gr = x.createLinearGradient(0, y1, 0, y0); gr.addColorStop(0, "rgba(214,191,134,.28)"); gr.addColorStop(1, "rgba(214,191,134,0)");
+  x.beginPath(); x.moveTo(X(0), Y(0)); for (let i = 0; i <= m; i++) x.lineTo(X(i), Y(cur[i][1])); x.lineTo(X(m), Y(0)); x.closePath(); x.fillStyle = gr; x.fill();
+  x.beginPath(); for (let i = 0; i <= m; i++) i ? x.lineTo(X(i), Y(cur[i][1])) : x.moveTo(X(i), Y(cur[i][1]));
+  x.strokeStyle = C.gold; x.lineWidth = 7; x.lineJoin = "round"; x.stroke();
+  glow(X(m), Y(cur[m][1]), 70, .5); x.fillStyle = C.goldHi; x.beginPath(); x.arc(X(m), Y(cur[m][1]), 11, 0, Math.PI * 2); x.fill();
+  x.restore();
+  text(cur[0][0].slice(0, 4), x0, y0 + 70, { size: 34, color: C.mute, align: "left", alpha: a });
+  text(cur[n - 1][0].slice(0, 4), x1, y0 + 70, { size: 34, color: C.mute, align: "right", alpha: a });
+  text(fmt(cur[m][1], 0) + "R", W / 2, 1700, { size: 150, weight: 800, color: C.gold, alpha: a * out(seg(t, 8.5, 9)) });
+  text("R cumulati · oro H1 · al netto dei costi", W / 2, 1775, { size: 34, color: C.mute, alpha: a * out(seg(t, 8.6, 9.1)) });
+}
+function chart(t, a) { // 12.6–23.8 · le regole su un trade vero
+  const T = DATA.trade, B = T.bars, n = B.length, ek = T.entry_k, xk = T.exit_k;
+  // quante candele mostrare: prima la base fino all'ingresso, poi il trade che corre
+  const sf = t < 15.2 ? ek * out(seg(t, 12.8, 14.2)) + 1 : Math.min(n, ek + 1 + (xk - ek + 3) * ease(seg(t, 18.6, 22.4)));
+  const shown = Math.floor(sf);
+  // inquadratura che segue il prezzo: finestra orizzontale e scala verticale interpolate (niente scatti)
+  const span = Math.max(sf + 4, ek + 12);
+  const k0 = Math.min(n - 1, Math.floor(span)), fr = span - Math.floor(span);
+  const lerp = (u, v) => u + (v - u) * fr;
+  const hi = lerp(RUNHI[Math.min(n - 1, k0)], RUNHI[Math.min(n - 1, k0 + 1)]) + T.risk * .25;
+  const lo = Math.min(lerp(RUNLO[Math.min(n - 1, k0)], RUNLO[Math.min(n - 1, k0 + 1)]), T.e - T.risk) - T.risk * .25;
+  const x0 = 70, x1 = W - 70, y0 = 1500, y1 = 640, cw = (x1 - x0) / span;
+  const X = k => x0 + (k + .5) * cw, Y = v => y0 - (v - lo) / (hi - lo) * (y0 - y1);
+  x.save(); x.globalAlpha = a;
+  // massimo delle 20 candele (regola 1)
+  const r1 = out(seg(t, 14.2, 14.8)) * (1 - ease(seg(t, 18.4, 19)));
+  if (r1 > 0) { x.globalAlpha = a * r1; x.setLineDash([14, 10]); x.strokeStyle = C.soft; x.lineWidth = 3; x.beginPath(); x.moveTo(X(ek - 21), Y(T.hi20)); x.lineTo(X(ek), Y(T.hi20)); x.stroke(); x.setLineDash([]); x.globalAlpha = a; }
+  // FVG
+  for (const [k, g0, g1] of T.fvg) { if (k >= shown) continue; const f = out(seg(t, 19 + (k - ek) / (xk - ek) * 3.4, 19.4 + (k - ek) / (xk - ek) * 3.4));
+    const fl = 1 - out(seg(t, 19.4 + (k - ek) / (xk - ek) * 3.4, 20.2 + (k - ek) / (xk - ek) * 3.4));
+    x.fillStyle = `rgba(214,191,134,${(.22 + .4 * fl) * f})`; x.fillRect(X(k - 2) - cw * .45, Y(g1), cw * 2.9, Math.max(3, Y(g0) - Y(g1)));
+    x.strokeStyle = `rgba(241,227,182,${.6 * f})`; x.lineWidth = 1.5; x.strokeRect(X(k - 2) - cw * .45, Y(g1), cw * 2.9, Math.max(3, Y(g0) - Y(g1))); }
+  // candele
+  for (let k = 0; k < shown; k++) { const [o, h, l, c] = B[k], up = c >= o, col = k >= ek && k <= xk ? (up ? C.gold : C.neg) : (up ? "#6d6352" : "#4a4238");
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.moveTo(X(k), Y(h)); x.lineTo(X(k), Y(l)); x.stroke();
+    x.fillStyle = col; const yb = Y(Math.max(o, c)), hb = Math.max(2, Math.abs(Y(o) - Y(c))); x.fillRect(X(k) - cw * .34, yb, cw * .68, hb); }
+  // ingresso e stop
+  if (shown > ek) {
+    const re = out(seg(t, 15.2, 15.8));
+    x.globalAlpha = a * re; x.strokeStyle = C.ink; x.lineWidth = 2; x.setLineDash([6, 8]); x.beginPath(); x.moveTo(X(ek), Y(T.e)); x.lineTo(X(Math.min(shown - 1, xk)), Y(T.e)); x.stroke(); x.setLineDash([]);
+    const rs = out(seg(t, 16.6, 17.2));
+    x.globalAlpha = a * rs; x.strokeStyle = "#c98a72"; x.lineWidth = 5; x.beginPath();
+    for (let k = ek; k < Math.min(shown, xk + 1); k++) { const s = T.stop[k]; if (s == null) continue; const yy = Y(s); k === ek ? x.moveTo(X(k) - cw / 2, yy) : x.lineTo(X(k) - cw / 2, yy); x.lineTo(X(k) + cw / 2, yy); }
+    if (shown - 1 < ek + 10) { x.moveTo(X(ek) - cw / 2, Y(T.stop[ek])); x.lineTo(X(ek + 10), Y(T.stop[ek])); }
+    x.stroke(); x.globalAlpha = a;
+    if (t < 18.6) text("stop", X(ek + 10) + 10, Y(T.stop[ek]) + 14, { size: 36, weight: 600, color: "#c98a72", align: "left", alpha: a * rs * (1 - ease(seg(t, 18.2, 18.6))) });
+  }
+  x.restore();
+  // esito
+  const rx = out(seg(t, 22.4, 23));
+  if (rx > 0) { const yy = Y(T.ex); glow(X(xk), yy, 120, .35 * rx * a);
+    x.save(); x.globalAlpha = a * rx; x.fillStyle = C.goldHi; x.beginPath(); x.arc(X(xk), yy, 12, 0, Math.PI * 2); x.fill(); x.restore();
+    text("Uscita sullo stop", W - 90, 1640, { size: 40, weight: 500, color: C.soft, align: "right", alpha: a * rx });
+    text(fmt(T.r, 1) + "R", W - 90, 1760, { size: 120, weight: 800, color: C.goldHi, align: "right", alpha: a * rx }); }
+  text("Trade reale · oro H1 · " + T.month, 90, 1650, { size: 34, color: C.mute, align: "left", alpha: a });
+}
+function s4(t) { // 12.6–23.8 · regole
+  const a = vis(t, 12.6, 23.8);
+  if (a <= 0) return;
+  chart(t, a);
+  const steps = [
+    [14.2, 16.6, "1", "Chiude sopra il massimo", "delle ultime 20 candele → long"],
+    [16.6, 18.6, "2", "Stop iniziale", "a 2 ATR"],
+    [18.6, 23.8, "3", "Niente target: lo stop sale", "dietro gli FVG"]];
+  for (const [a0, a1, nn, l1, l2] of steps) {
+    const v = vis(t, a0, a1, .4, .35);
+    if (v <= 0) continue;
+    text(nn, 110, 330, { size: 120, font: "Playfair Display", italic: true, weight: 600, color: C.gold, align: "left", alpha: a * v });
+    text(l1, 200, 300, { size: 54, weight: 600, align: "left", alpha: a * v, rise: 20 * (1 - out(seg(t, a0, a0 + .4))) });
+    text(l2, 200, 372, { size: 54, weight: 600, color: C.soft, align: "left", alpha: a * v, rise: 20 * (1 - out(seg(t, a0, a0 + .4))) });
+  }
+  text("Grafico H1 · oro", 110, 470, { size: 34, color: C.mute, align: "left", alpha: a * out(seg(t, 12.8, 13.3)) });
+}
+function s5(t) { // 23.8–28.8 · numeri e onestà
+  const a = vis(t, 23.8, 28.8);
+  if (a <= 0) return;
+  const S = DATA.stats;
+  const items = [[fmt(S.exp, 2) + "R", "a trade, in media"], [Math.round(S.years) + " anni", "di dati storici"], [String(S.n).replace(/\B(?=(\d{3})+(?!\d))/g, "."), "trade nel backtest"]];
+  items.forEach(([v, l], k) => { const p = out(seg(t, 24 + k * .35, 24.6 + k * .35));
+    text(v, W / 2, 560 + k * 290, { size: 140, weight: 800, color: k ? C.ink : C.gold, alpha: a * p, rise: 30 * (1 - p) });
+    text(l, W / 2, 630 + k * 290, { size: 42, weight: 500, color: C.soft, alpha: a * p }); });
+  const h = out(seg(t, 25.8, 26.4));
+  text("Backtest, non una promessa.", W / 2, 1450, { size: 56, weight: 600, alpha: a * h });
+  text("Ci sono state anche " + S.worst + " perdite di fila.", W / 2, 1530, { size: 46, weight: 500, color: C.soft, alpha: a * h });
+  text("La sto testando dal vivo.", W / 2, 1610, { size: 46, weight: 500, color: C.soft, alpha: a * out(seg(t, 26.4, 27)) });
+}
+function s6(t) { // 28.8–33 · chiamata all'azione
+  const a = out(seg(t, 28.8, 29.4));
+  if (a <= 0) return;
+  text("Indicatore + regole.", W / 2, 760, { size: 96, weight: 700, alpha: a });
+  const g = out(seg(t, 29.3, 30));
+  glow(W / 2, 880, 380, .16 * g);
+  text("Gratis.", W / 2, 940, { size: 180, font: "Playfair Display", italic: true, weight: 600, color: C.gold, alpha: g });
+  const c2 = out(seg(t, 30.1, 30.7));
+  x.save(); x.globalAlpha = c2; x.strokeStyle = C.gold; x.lineWidth = 3; const bw = 700, bh = 130;
+  x.beginPath(); x.roundRect(W / 2 - bw / 2, 1100, bw, bh, 65); x.stroke(); x.restore();
+  text("Canale Telegram · link in bio", W / 2, 1184, { size: 48, weight: 600, color: C.goldHi, alpha: c2 });
+  text("t.me/prvbias", W / 2, 1310, { size: 44, font: "IBM Plex Mono", weight: 500, color: C.soft, alpha: c2 });
+  text("Contenuto informativo, non è un consiglio finanziario.", W / 2, 1720, { size: 30, color: C.mute, alpha: c2 });
+  text("Risultati di backtest: non garantiscono risultati futuri.", W / 2, 1765, { size: 30, color: C.mute, alpha: c2 });
+}
+window.render = function (t) { bg(t); s1(t); s2(t); s3(t); s4(t); s5(t); s6(t); };
+window.DUR = DUR;
+window.ready = document.fonts.load('600 80px "Inter"').then(() => Promise.all([document.fonts.load('italic 600 80px "Playfair Display"'), document.fonts.load('800 80px "Inter"'), document.fonts.load('500 40px "IBM Plex Mono"')]));
+// anteprima nel browser (senza rendering a fotogrammi)
+if (!location.hash.includes("render")) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>
