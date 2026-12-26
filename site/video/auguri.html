@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>PRV · Buone feste (albero di candele)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// Post "Buone feste": albero di Natale fatto di candele giapponesi. #h=1350 (feed 4:5) o #h=1920 (storia/reel).
+// render(t): le candele si accendono dal basso verso l'alto, poi la stella e il testo. A fine animazione è il fotogramma statico.
+const W = 1080, H = +(location.hash.match(/h=(\d+)/) || [0, 1920])[1], DUR = 7;
+const cv = document.getElementById("c"); cv.width = W; cv.height = H; cv.style.width = W / 2 + "px";
+const x = cv.getContext("2d");
+const P = { gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", ink: "#f3ede0", soft: "#c9c0aa", mute: "#8f877a", neg: "#a8735f" };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = p => 1 - Math.pow(1 - clamp(p), 3), seg = (t, a, b) => clamp((t - a) / (b - a));
+const marble = new Image(); marble.src = "../marmo-1.jpg"; const logo = new Image(); logo.src = "../prv-logo.svg";
+function goldG(x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, P.goldLo); g.addColorStop(.45, P.goldHi); g.addColorStop(1, P.gold); return g; }
+function spaced(s, y, font, color, sp) { x.save(); x.font = font; x.fillStyle = color; x.letterSpacing = sp + "px"; x.textAlign = "center"; x.fillText(s, W / 2 + sp / 2, y); x.restore(); }
+// candele dell'albero: file dall'alto (1) al basso (9); colori alternati oro / avorio / rosso PRV
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const ROWS = 9, CAND = [];
+for (let r = 0; r < ROWS; r++) { const n = 1 + r * 2; for (let k = 0; k < n; k++) { const o = rnd(), up = rnd() > .3; CAND.push({ r, k, n, up, b: .45 + rnd() * .5, wt: .15 + rnd() * .35, wb: .1 + rnd() * .3, c: up ? (rnd() > .5 ? "gold" : "ink") : "neg" }); } }
+function render(t) {
+  const S = H / 1920, top = H === 1920 ? 470 : 232, step = H === 1920 ? 92 : 70, cw = 40, gap = 16;
+  x.fillStyle = "#070605"; x.fillRect(0, 0, W, H);
+  if (marble.complete && marble.naturalWidth) { const s = Math.max(W / marble.naturalWidth, H / marble.naturalHeight) * 1.08; x.globalAlpha = .9; x.drawImage(marble, (W - marble.naturalWidth * s) / 2, (H - marble.naturalHeight * s) / 2, marble.naturalWidth * s, marble.naturalHeight * s); x.globalAlpha = 1; }
+  const v = x.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .42, H * .8); v.addColorStop(0, "rgba(0,0,0,.35)"); v.addColorStop(1, "rgba(0,0,0,.82)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  spaced("PRV JOURNAL", top - 120, "600 30px Inter", P.gold, 10);
+  // luce dietro l'albero
+  const gl = out(seg(t, 1, 4)); const g = x.createRadialGradient(W / 2, top + step * 4.5, 0, W / 2, top + step * 4.5, 520); g.addColorStop(0, `rgba(214,191,134,${.16 * gl})`); g.addColorStop(1, "rgba(214,191,134,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // candele: si accendono dal basso
+  CAND.forEach((c, idx) => {
+    const order = (ROWS - 1 - c.r) + Math.abs(c.k - (c.n - 1) / 2) * .15, p = out(seg(t, .3 + order * .32, .7 + order * .32));
+    if (p <= 0) return;
+    const cx = W / 2 + (c.k - (c.n - 1) / 2) * (cw + gap), cy = top + c.r * step, bh = step * c.b * p, col = P[c.c];
+    x.save(); x.globalAlpha = p; x.strokeStyle = col; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(cx, cy - step * c.wt - bh / 2 * 0); x.lineTo(cx, cy + bh + step * c.wb); x.stroke();
+    x.fillStyle = c.c === "gold" ? goldG(cx - cw / 2, cx + cw / 2) : col; x.fillRect(cx - cw / 2, cy, cw, Math.max(4, bh)); x.restore();
+  });
+  // tronco
+  const tp = out(seg(t, .1, .5)); x.globalAlpha = tp; x.fillStyle = "#5a4630"; x.fillRect(W / 2 - 22, top + ROWS * step + 6, 44, step * .7); x.globalAlpha = 1;
+  // stella
+  const sp = out(seg(t, 3.6, 4.2)); if (sp > 0) { const sx = W / 2, sy = top - 62, R = 44 * (.6 + .4 * sp);
+    const sg = x.createRadialGradient(sx, sy, 0, sx, sy, 160); sg.addColorStop(0, `rgba(241,227,182,${.45 * sp})`); sg.addColorStop(1, "rgba(241,227,182,0)"); x.fillStyle = sg; x.fillRect(sx - 160, sy - 160, 320, 320);
+    x.save(); x.translate(sx, sy); x.rotate((1 - sp) * .6); x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = goldG(-R, R); x.globalAlpha = sp; x.fill(); x.restore(); }
+  // testo
+  const ty = top + ROWS * step + step * .7 + (H === 1920 ? 190 : 150), tt = out(seg(t, 4.3, 5));
+  x.save(); x.globalAlpha = tt; x.textAlign = "center"; x.font = '500 120px "Playfair Display"';
+  const w1 = x.measureText("Buone ").width; x.font = 'italic 500 120px "Playfair Display"'; const w2 = x.measureText("feste.").width; const sx0 = W / 2 - (w1 + w2) / 2;
+  x.textAlign = "left"; x.font = '500 120px "Playfair Display"'; x.fillStyle = P.ink; x.fillText("Buone ", sx0, ty + 20 * (1 - tt));
+  x.font = 'italic 500 120px "Playfair Display"'; x.fillStyle = goldG(sx0 + w1, sx0 + w1 + w2); x.fillText("feste.", sx0 + w1, ty + 20 * (1 - tt)); x.restore();
+  const t2 = out(seg(t, 5, 5.6)); x.save(); x.globalAlpha = t2; x.textAlign = "center"; x.fillStyle = P.soft; x.font = '500 42px Inter';
+  x.fillText("Chiudi i grafici. Il mercato può aspettare.", W / 2, ty + 90); x.restore();
+  if (logo.complete && logo.naturalWidth) { x.globalAlpha = out(seg(t, 5.4, 6)); const lw = 96, lh = lw * logo.naturalHeight / logo.naturalWidth; x.drawImage(logo, (W - lw) / 2, ty + (H === 1920 ? 200 : 150), lw, lh); x.globalAlpha = 1; }
+}
+window.render = render; window.DUR = DUR;
+window.ready = Promise.all([document.fonts.load('500 120px "Playfair Display"'), document.fonts.load('italic 500 120px "Playfair Display"'), document.fonts.load('600 30px Inter'), document.fonts.load('500 42px Inter'),
+  new Promise(r => marble.complete ? r() : (marble.onload = marble.onerror = r)), new Promise(r => logo.complete ? r() : (logo.onload = logo.onerror = r))]);
+if (!location.hash.includes("render")) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(Math.min(DUR, ((performance.now() - t0) / 1000) % (DUR + 1.5))); requestAnimationFrame(loop); })(); });
+</script></body></html>
