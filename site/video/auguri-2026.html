@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>PRV · Buone feste: il tuo 2026 in un grafico</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// "Il tuo 2026 in un grafico": linea simbolica (non dati reali) che attraversa i mesi con le note da trader e finisce in una stella.
+// #h=1350 (feed 4:5) o #h=1920 (storia/reel). render(t) deterministico; render(DUR) = fotogramma statico.
+const W = 1080, H = +(location.hash.match(/h=(\d+)/) || [0, 1920])[1], DUR = 10.5;
+const cv = document.getElementById("c"); cv.width = W; cv.height = H; cv.style.width = W / 2 + "px";
+const x = cv.getContext("2d");
+const P = { gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", ink: "#f3ede0", soft: "#c9c0aa", mute: "#8f877a", neg: "#c98a72" };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = p => 1 - Math.pow(1 - clamp(p), 3), seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const logo = new Image(); logo.src = "../prv-logo.svg";
+const M = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+// punti chiave della curva (mese 0–11, valore) e note
+const K = [[0, 40], [1.2, 58], [2, 50], [3.1, 26], [4, 38], [5.2, 72], [6, 64], [7, 52], [8.1, 30], [9, 44], [10, 60], [11, 92]];
+const NOTES = [[1.2, "il primo +3R", -1], [3.1, "5 stop di fila", 1], [5.2, "il trade dell'anno", -1], [8.1, "voglia di mollare", 1], [11, "eccoci qui", -1]];
+// curva liscia con rumore deterministico
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const PTS = []; for (let i = 0; i <= 440; i++) { const m = i / 40; let k = 0; while (k < K.length - 2 && K[k + 1][0] < m) k++;
+  const [a0, v0] = K[k], [a1, v1] = K[k + 1], u = clamp((m - a0) / (a1 - a0)), s = u * u * (3 - 2 * u); PTS.push([m, v0 + (v1 - v0) * s + (rnd() - .5) * 2.2]); }
+const valAt = m => { const i = clamp(Math.round(m * 40), 0, PTS.length - 1); return PTS[i][1]; };
+function goldG(x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, P.goldLo); g.addColorStop(.5, P.goldHi); g.addColorStop(1, P.gold); return g; }
+function glow(px, py, r, a, rgb = "241,227,182") { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+function txt(s, px, py, { size = 40, w = 500, c = P.ink, al = "center", a = 1, f = "Inter", it = false, sp = 0 } = {}) { if (a <= 0) return; x.save(); x.globalAlpha = a; x.fillStyle = c; x.textAlign = al; x.font = `${it ? "italic " : ""}${w} ${size}px "${f}"`; if (sp) x.letterSpacing = sp + "px"; x.fillText(s, px, py); x.restore(); }
+function render(t) {
+  const tall = H === 1920, x0 = 90, x1 = W - 90, yTop = tall ? 560 : 330, yBot = tall ? 1180 : 780;
+  const X = m => x0 + m / 11 * (x1 - x0), Y = v => yBot - v / 100 * (yBot - yTop);
+  x.fillStyle = "#050404"; x.fillRect(0, 0, W, H);
+  glow(W * .5, H * .45, 900, .05, "214,191,134");
+  txt("PRV JOURNAL", W / 2, tall ? 200 : 110, { size: 28, w: 600, c: P.goldLo, sp: 9, a: out(seg(t, 0, .6)) });
+  txt("Il tuo 2026 in un grafico", W / 2, tall ? 330 : 200, { size: 64, w: 700, a: out(seg(t, .2, .8)) * (tall ? 1 : 1 - ease(seg(t, 8.2, 8.8))) });
+  // mesi
+  M.forEach((m, i) => txt(m, X(i), yBot + 70, { size: 28, c: P.mute, a: out(seg(t, .5 + i * .04, 1 + i * .04)) * (1 - ease(seg(t, 8.2, 8.8)) * .6) }));
+  x.save(); x.globalAlpha = .5 * out(seg(t, .4, 1)); x.strokeStyle = "rgba(214,191,134,.18)"; x.lineWidth = 2; x.beginPath(); x.moveTo(x0, yBot + 20); x.lineTo(x1, yBot + 20); x.stroke(); x.restore();
+  // linea che avanza
+  const p = ease(seg(t, 1, 7.6)), mEnd = 11 * p, n = Math.max(2, Math.floor(mEnd * 40) + 1);
+  if (t > 1) {
+    const gr = x.createLinearGradient(0, yTop, 0, yBot); gr.addColorStop(0, "rgba(214,191,134,.22)"); gr.addColorStop(1, "rgba(214,191,134,0)");
+    x.beginPath(); x.moveTo(X(PTS[0][0]), yBot + 20); for (let i = 0; i < n; i++) x.lineTo(X(PTS[i][0]), Y(PTS[i][1])); x.lineTo(X(PTS[n - 1][0]), yBot + 20); x.closePath(); x.fillStyle = gr; x.fill();
+    x.beginPath(); for (let i = 0; i < n; i++) i ? x.lineTo(X(PTS[i][0]), Y(PTS[i][1])) : x.moveTo(X(PTS[i][0]), Y(PTS[i][1]));
+    x.strokeStyle = goldG(x0, x1); x.lineWidth = 7; x.lineJoin = x.lineCap = "round"; x.stroke();
+    const hx = X(PTS[n - 1][0]), hy = Y(PTS[n - 1][1]);
+    if (t < 7.6) { glow(hx, hy, 60, .6); x.fillStyle = P.goldHi; x.beginPath(); x.arc(hx, hy, 10, 0, Math.PI * 2); x.fill(); }
+  }
+  // note
+  NOTES.forEach(([m, s, side]) => { const show = out(seg(t, 1 + 6.6 * ease.inv(m / 11), 1.4 + 6.6 * ease.inv(m / 11)));
+    if (show <= 0) return; const px = X(m), py = Y(valAt(m)), ty = py + side * (side < 0 ? 70 : 90), neg = side > 0;
+    x.save(); x.globalAlpha = show; x.strokeStyle = neg ? "rgba(201,138,114,.6)" : "rgba(214,191,134,.6)"; x.lineWidth = 2; x.setLineDash([4, 6]); x.beginPath(); x.moveTo(px, py + side * 14); x.lineTo(px, ty - side * 34); x.stroke(); x.restore();
+    const al = px < 200 ? "left" : (px > W - 200 ? "right" : "center");
+    txt(s, al === "left" ? px - 30 : al === "right" ? px + 30 : px, ty, { size: 34, w: 600, c: neg ? P.neg : P.goldHi, al, a: show }); });
+  // stella finale
+  const sp = out(seg(t, 7.6, 8.3));
+  if (sp > 0) { const sx = X(11), sy = Y(valAt(11)), R = 40 * (.5 + .5 * sp);
+    glow(sx, sy, 140 * sp, .5 * sp);
+    x.save(); x.translate(sx, sy); x.rotate((1 - sp) * .8); x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fillStyle = goldG(-R, R); x.fill(); x.restore(); }
+  // testo finale
+  const fy = tall ? 1560 : 1110, a1 = out(seg(t, 8.4, 9.1));
+  txt("Su e giù, ci siamo arrivati.", W / 2, fy - (tall ? 165 : 140), { size: 44, w: 500, c: P.soft, a: out(seg(t, 8.1, 8.7)) });
+  if (a1 > 0) { x.save(); x.globalAlpha = a1; x.font = '500 130px "Playfair Display"'; const w1 = x.measureText("Buone ").width; x.font = 'italic 500 130px "Playfair Display"'; const w2 = x.measureText("feste.").width;
+    const s0 = W / 2 - (w1 + w2) / 2; x.textAlign = "left"; x.font = '500 130px "Playfair Display"'; x.fillStyle = P.ink; x.fillText("Buone ", s0, fy + 20 * (1 - a1));
+    x.font = 'italic 500 130px "Playfair Display"'; x.fillStyle = goldG(s0 + w1, s0 + w1 + w2); x.fillText("feste.", s0 + w1, fy + 20 * (1 - a1)); x.restore(); }
+  if (logo.complete && logo.naturalWidth) { x.globalAlpha = out(seg(t, 9.2, 9.8)); const lw = 90, lh = lw * logo.naturalHeight / logo.naturalWidth; x.drawImage(logo, (W - lw) / 2, fy + (tall ? 150 : 110), lw, lh); x.globalAlpha = 1; }
+}
+// inversa di ease, per far comparire le note quando la linea passa davvero da lì
+ease.inv = y => { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (ease(m) < y) lo = m; else hi = m; } return (lo + hi) / 2; };
+window.render = render; window.DUR = DUR;
+window.ready = Promise.all([document.fonts.load('500 130px "Playfair Display"'), document.fonts.load('italic 500 130px "Playfair Display"'), document.fonts.load('700 64px Inter'), document.fonts.load('600 34px Inter'), document.fonts.load('500 44px Inter'), new Promise(r => logo.complete ? r() : (logo.onload = logo.onerror = r))]);
+if (!location.hash.includes("render")) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(Math.min(DUR, ((performance.now() - t0) / 1000) % (DUR + 1.5))); requestAnimationFrame(loop); })(); });
+</script></body></html>
