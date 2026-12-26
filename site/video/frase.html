@@ -11,30 +11,43 @@ const FRASI = [
   "Il tuo stop/non è sfortunato./È dove lo mettono/*tutti gli altri*.",
   "Un backtest/che non hai fatto/è solo una *speranza*.",
   "Il trade migliore/della settimana/è quello/che *non hai fatto*."];
-const n = +(location.hash.match(/n=(\d)/) || [0, 0])[1];
+const n = +(location.hash.match(/n=(\d)/) || [0, 0])[1], IVORY = /s=ivory/.test(location.hash);
 const cv = document.getElementById("c"), x = cv.getContext("2d"), W = 1080, H = 1350;
-const P = { gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", ink: "#f3ede0", mute: "#8f877a" };
+const P = IVORY ? { gold: "#a8843f", goldHi: "#c9a55c", goldLo: "#6f5322", ink: "#1d1913", mute: "#6f675a", label: "#8a6d33" }
+                : { gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", ink: "#f3ede0", mute: "#8f877a", label: "#8a6d33" };
+// marmo chiaro: stessa foto del marmo nero, invertita e scaldata (come in meme.html)
+function ivoryMarble(m) { const c = document.createElement("canvas"), w = Math.min(1600, m.naturalWidth), h = Math.round(w * m.naturalHeight / m.naturalWidth);
+  c.width = w; c.height = h; const g = c.getContext("2d"); g.drawImage(m, 0, 0, w, h); const im = g.getImageData(0, 0, w, h), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const rr = 255 - d[i], gg = 255 - d[i + 1], bb = 255 - d[i + 2], l = (rr + gg + bb) / 3;
+    d[i] = Math.min(255, l * .9 + rr * .1 + 12); d[i + 1] = Math.min(255, l * .9 + gg * .1 + 5); d[i + 2] = Math.max(0, l * .9 + bb * .1 - 8); }
+  g.putImageData(im, 0, 0); return c; }
 const marble = new Image(); marble.src = "../marmo-1.jpg";
 function draw() {
   x.fillStyle = "#050404"; x.fillRect(0, 0, W, H);
-  if (marble.complete && marble.naturalWidth) { const sc = Math.max(W / marble.naturalWidth, H / marble.naturalHeight) * 1.08; x.drawImage(marble, (W - marble.naturalWidth * sc) / 2, (H - marble.naturalHeight * sc) / 2, marble.naturalWidth * sc, marble.naturalHeight * sc);
-    const o = x.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 850); o.addColorStop(0, "rgba(0,0,0,.55)"); o.addColorStop(1, "rgba(0,0,0,.25)"); x.fillStyle = o; x.fillRect(0, 0, W, H); }
-  const v = x.createRadialGradient(W / 2, H * .45, 50, W / 2, H * .45, 900); v.addColorStop(0, "rgba(214,191,134,.06)"); v.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  if (marble.complete && marble.naturalWidth) { const M = IVORY ? ivoryMarble(marble) : marble, mw = M.width || M.naturalWidth, mh = M.height || M.naturalHeight;
+    const sc = Math.max(W / mw, H / mh) * 1.08; x.drawImage(M, (W - mw * sc) / 2, (H - mh * sc) / 2, mw * sc, mh * sc);
+    const o = x.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 850);
+    if (IVORY) { o.addColorStop(0, "rgba(250,246,238,.78)"); o.addColorStop(.6, "rgba(248,243,234,.5)"); o.addColorStop(1, "rgba(244,238,227,.28)"); } else { o.addColorStop(0, "rgba(0,0,0,.55)"); o.addColorStop(1, "rgba(0,0,0,.25)"); }
+    x.fillStyle = o; x.fillRect(0, 0, W, H); }
+  if (IVORY) {   // cornice sottile doppia in oro, come un biglietto stampato
+    x.strokeStyle = "rgba(168,132,63,.55)"; x.lineWidth = 2; x.strokeRect(56, 56, W - 112, H - 112);
+    x.strokeStyle = "rgba(168,132,63,.28)"; x.lineWidth = 1; x.strokeRect(70, 70, W - 140, H - 140); }
   const lines = FRASI[n].split("/");
   // dimensione automatica: la riga più lunga sta in 880 px, al massimo 104 px
   const plain = l => l.replace(/\*/g, ""); x.font = 'italic 500 100px "Playfair Display"';
   const size = Math.min(104, Math.floor(100 * 880 / Math.max(...lines.map(l => x.measureText(plain(l)).width)))), lh = size * 1.22, y0 = H / 2 - (lines.length - 1) * lh / 2 + 10;
   lines.forEach((ln, i) => {
     const parts = []; let gold = false; ln.split("*").forEach((p, k) => { if (p) parts.push({ t: p, g: k % 2 === 1 }); });
-    const f = g => `${g ? "italic " : ""}500 ${size}px "Playfair Display"`;
+    const f = g => `${g ? "italic " : ""}${IVORY ? 600 : 500} ${size}px "Playfair Display"`;
     const wTot = parts.reduce((a, p) => { x.font = f(p.g); return a + x.measureText(p.t).width; }, 0);
     let px = W / 2 - wTot / 2; x.textBaseline = "middle";
     parts.forEach(p => { x.font = f(p.g); const w = x.measureText(p.t).width;
-      if (p.g) { const g = x.createLinearGradient(px, 0, px + w, 0); g.addColorStop(0, P.goldLo); g.addColorStop(.5, P.goldHi); g.addColorStop(1, P.gold); x.fillStyle = g; } else x.fillStyle = P.ink;
+      if (p.g) { const g = x.createLinearGradient(px, 0, px + w, 0); if (IVORY) { g.addColorStop(0, "#7d5e26"); g.addColorStop(.5, "#a8843f"); g.addColorStop(1, "#8a6d33"); } else { g.addColorStop(0, P.goldLo); g.addColorStop(.5, P.goldHi); g.addColorStop(1, P.gold); } x.fillStyle = g; } else x.fillStyle = P.ink;
       x.fillText(p.t, px, y0 + i * lh); px += w; });
   });
-  x.font = '600 26px Inter'; x.fillStyle = P.goldLo; x.textAlign = "center"; x.letterSpacing = "8px"; x.fillText("PRV", W / 2 + 4, 140); x.letterSpacing = "0px";
-  x.font = '500 30px Inter'; x.fillStyle = P.mute; x.fillText("@prv.trading.club", W / 2, H - 110);
+  x.font = '600 26px Inter'; x.fillStyle = P.label; x.textAlign = "center"; x.letterSpacing = "8px"; x.fillText("PRV", W / 2 + 4, 150); x.letterSpacing = "0px";
+  const hl = x.createLinearGradient(W / 2 - 70, 0, W / 2 + 70, 0); hl.addColorStop(0, "rgba(168,132,63,0)"); hl.addColorStop(.5, "rgba(168,132,63,.7)"); hl.addColorStop(1, "rgba(168,132,63,0)"); x.fillStyle = hl; x.fillRect(W / 2 - 70, 180, 140, 1.5);
+  x.font = '500 30px Inter'; x.fillStyle = P.mute; x.fillText("@prv.trading.club", W / 2, H - 120);
 }
-window.ready = Promise.all([new Promise(r => marble.complete ? r() : (marble.onload = marble.onerror = r)), document.fonts.load('500 84px "Playfair Display"'), document.fonts.load('italic 500 84px "Playfair Display"'), document.fonts.load('600 26px Inter'), document.fonts.load('500 30px Inter')]).then(draw);
+window.ready = Promise.all([new Promise(r => marble.complete ? r() : (marble.onload = marble.onerror = r)), document.fonts.load('500 84px "Playfair Display"'), document.fonts.load('italic 500 84px "Playfair Display"'), document.fonts.load('600 84px "Playfair Display"'), document.fonts.load('italic 600 84px "Playfair Display"'), document.fonts.load('600 26px Inter'), document.fonts.load('500 30px Inter')]).then(draw);
 </script></body></html>
