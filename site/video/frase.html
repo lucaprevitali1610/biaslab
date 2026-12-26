@@ -14,8 +14,11 @@ const FRASI = [
 const n = +(location.hash.match(/n=(\d)/) || [0, 0])[1];
 const cv = document.getElementById("c"), x = cv.getContext("2d"), W = 1080, H = 1350;
 const P = { gold: "#d6bf86", goldHi: "#f1e3b6", goldLo: "#8a6d33", ink: "#f3ede0", mute: "#8f877a" };
+const marble = new Image(); marble.src = "../marmo-1.jpg";
 function draw() {
   x.fillStyle = "#050404"; x.fillRect(0, 0, W, H);
+  if (marble.complete && marble.naturalWidth) { const sc = Math.max(W / marble.naturalWidth, H / marble.naturalHeight) * 1.08; x.drawImage(marble, (W - marble.naturalWidth * sc) / 2, (H - marble.naturalHeight * sc) / 2, marble.naturalWidth * sc, marble.naturalHeight * sc);
+    const o = x.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 850); o.addColorStop(0, "rgba(0,0,0,.55)"); o.addColorStop(1, "rgba(0,0,0,.25)"); x.fillStyle = o; x.fillRect(0, 0, W, H); }
   const v = x.createRadialGradient(W / 2, H * .45, 50, W / 2, H * .45, 900); v.addColorStop(0, "rgba(214,191,134,.06)"); v.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
   const lines = FRASI[n].split("/");
   // dimensione automatica: la riga più lunga sta in 880 px, al massimo 104 px
@@ -33,5 +36,5 @@ function draw() {
   x.font = '600 26px Inter'; x.fillStyle = P.goldLo; x.textAlign = "center"; x.letterSpacing = "8px"; x.fillText("PRV", W / 2 + 4, 140); x.letterSpacing = "0px";
   x.font = '500 30px Inter'; x.fillStyle = P.mute; x.fillText("@prv.trading.club", W / 2, H - 110);
 }
-window.ready = Promise.all([document.fonts.load('500 84px "Playfair Display"'), document.fonts.load('italic 500 84px "Playfair Display"'), document.fonts.load('600 26px Inter'), document.fonts.load('500 30px Inter')]).then(draw);
+window.ready = Promise.all([new Promise(r => marble.complete ? r() : (marble.onload = marble.onerror = r)), document.fonts.load('500 84px "Playfair Display"'), document.fonts.load('italic 500 84px "Playfair Display"'), document.fonts.load('600 26px Inter'), document.fonts.load('500 30px Inter')]).then(draw);
 </script></body></html>
