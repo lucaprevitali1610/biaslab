@@ -666,6 +666,7 @@ Riferimento per PRV Pro: i prodotti freemium convertono tipicamente il **2–5% 
 ## 17. Registro delle decisioni
 | Data | Decisione | Motivo |
 |---|---|---|
+| 28/12/2026 | **Rischio nella sfida prop: 1% con freno.** Primi 5 trade 0,5%, poi 1%; terza posizione insieme 0,9%; 0,75% se il conto è a −5% o peggio; conto finanziato massimo 0,75%. Si resta su oro, Nasdaq e Bitcoin | Nelle simulazioni passa quasi quanto l'1,2% in 24 mesi, con meno sfide perse; gli altri asset provati (Ethereum, USD/JPY e altri) non sono all'altezza |
 | 28/12/2026 | **Strategia di trading fissata su tre asset, regole ferme**: oro H4 (candela weekly + rottura di 20 candele), Nasdaq (rottura di 10 giornate, solo long), Bitcoin (rottura di 20 giornate, long e short); target 3R, controlli alle 8 e alle 20 | Le alternative provate (engulfing, struttura, weekly e H4 su Nasdaq e Bitcoin) vanno peggio nei test; ora servono trade reali nel journal. Nei contenuti i risultati di backtest vanno sempre indicati come tali |
 | 23/11/2026 | Parte la serie del bias settimanale (N° 01) | Contenuto fisso e riconoscibile |
 | 27/11/2026 | Primo post Reddit in inglese (r/Trading) | Feedback e traffico qualificato |
