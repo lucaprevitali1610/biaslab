@@ -177,7 +177,14 @@ const PRESETS = [
     r3: "Per questo chi dura anni protegge il *capitale* prima del rendimento.",
     teaser: "Nella parte 2: come misurare il tuo drawdown",
     cq: "Qual è il drawdown peggiore che hai vissuto? 👇", tags: "#drawdown #investimenti #trading #pac #prvtradingclub" },
-  { name: "— Vuoto (scrivi la tua) —", num: 9, ct: "", q1: "", r1: "", r2: "", r3: "", teaser: "", cq: "Tu cosa ne pensi? 👇", tags: "#trading #investimenti #prvtradingclub" },
+  { name: "Gennaio è un buon mese?", num: 9, ct: "*Gennaio* è un buon mese?",
+    q1: "*Gennaio* è davvero un buon mese per le borse?",
+    r1: "Dal 2006 l'S&P 500 ha chiuso gennaio in positivo *12 volte su 21*.",
+    r2: "In media ha fatto *+0,3%*. Aprile e luglio oltre *+2%*.",
+    r3: "E se gennaio chiude in rosso? Il resto dell'anno è salito *7 volte su 9*.",
+    end: "Seguimi per *altre domande*", teaser: "La stagionalità di ogni mercato: link in bio",
+    cq: "Secondo te gennaio 2027 chiude verde o rosso? 👇", tags: "#stagionalità #sp500 #borsa #trading #prvtradingclub" },
+  { name: "— Vuoto (scrivi la tua) —", num: 10, ct: "", q1: "", r1: "", r2: "", r3: "", teaser: "", cq: "Tu cosa ne pensi? 👇", tags: "#trading #investimenti #prvtradingclub" },
 ];
 const FIELDS = ["q1", "r1", "r2", "r3", "end", "teaser"], POST = ["cq", "tags"], COVER = ["num", "ct"];
 $("#preset").innerHTML = PRESETS.map((p, i) => `<option value="${i}">${p.name}</option>`).join("");

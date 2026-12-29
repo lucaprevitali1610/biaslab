@@ -407,7 +407,7 @@ Le idee dei giorni in più ("Il Board in 15 secondi", investimento del giovedì,
 3. Il dato macro che muove l'euro più di tutti.
 4. Perché il dollaro sale quando le borse scendono?
 5. Il COT dice "affollato": cosa significa e perché è pericoloso?
-6. Gennaio è davvero un buon mese per le borse?
+6. ✅ Gennaio è davvero un buon mese per le borse? (pronta nel generatore, N° 09)
 7. L'oro sale sempre a dicembre?
 8. Perché il tuo backtest funziona e il conto no?
 9. Cosa succede ai cambi quando una banca centrale sorprende il mercato?
